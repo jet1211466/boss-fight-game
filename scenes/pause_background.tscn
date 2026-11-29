@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bprqxkhaf8rg5" path="res://scripts/pause_background.gd" id="1_akqov"]
 [ext_resource type="Texture2D" uid="uid://djp7sqfc618qp" path="res://sprites/pauseBG.png" id="1_iys7y"]
+[ext_resource type="Script" uid="uid://btfond6675rx6" path="res://scripts/resume.gd" id="3_rxqrq"]
+[ext_resource type="Script" uid="uid://c4o5a44gfp7fb" path="res://scripts/shop.gd" id="4_idj2c"]
+[ext_resource type="Script" uid="uid://bvhjrxgah6y8r" path="res://scripts/quit.gd" id="5_j3cyo"]
 
 [node name="pauseBackground" type="CanvasLayer" unique_id=880254894]
 process_mode = 3
@@ -11,3 +14,32 @@ script = ExtResource("1_akqov")
 modulate = Color(1, 1, 1, 0)
 scale = Vector2(30, 30)
 texture = ExtResource("1_iys7y")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=374932105]
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1112394575]
+layout_mode = 2
+
+[node name="resume" type="Button" parent="CenterContainer/VBoxContainer" unique_id=623791748]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "Resume"
+script = ExtResource("3_rxqrq")
+
+[node name="shop" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1579252152]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "Shop"
+script = ExtResource("4_idj2c")
+
+[node name="quit" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1377843035]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "Quit"
+script = ExtResource("5_j3cyo")
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/resume" to="CenterContainer/VBoxContainer/resume" method="_on_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/shop" to="CenterContainer/VBoxContainer/shop" method="_on_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/quit" to="CenterContainer/VBoxContainer/quit" method="_on_pressed"]

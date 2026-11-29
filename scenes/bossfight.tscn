@@ -76,6 +76,7 @@ offset_bottom = 624.0
 theme_override_styles/background = SubResource("StyleBoxEmpty_3o5e3")
 theme_override_styles/fill = SubResource("StyleBoxFlat_s17tx")
 value = 100.0
+show_percentage = false
 script = ExtResource("7_3o5e3")
 
 [node name="animationBar" type="ProgressBar" parent="playerHealthBar" unique_id=210818999]
@@ -86,6 +87,13 @@ offset_bottom = 48.0
 theme_override_styles/background = SubResource("StyleBoxFlat_pq7qv")
 theme_override_styles/fill = SubResource("StyleBoxFlat_wbf06")
 show_percentage = false
+
+[node name="Label" type="Label" parent="playerHealthBar" unique_id=1742902578]
+layout_mode = 0
+offset_right = 368.0
+offset_bottom = 48.0
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="pauseBackground" parent="." unique_id=880254894 instance=ExtResource("7_wbf06")]
 visible = false

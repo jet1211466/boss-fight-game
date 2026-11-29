@@ -10,11 +10,11 @@ func _ready() -> void:
 	animationBar.max_value = Boss.currentHealth
 	animationBar.value = Boss.currentHealth
 	
-	label.text = str(Boss.currentHealth)
+	label.text = str(Boss.currentHealth) + " / 500"
 	Boss.healthChanged.connect(_on_boss_health_changed)
 	
 func _on_boss_health_changed():
-	label.text = str(Boss.currentHealth)
+	label.text = str(Boss.currentHealth) + " / 500"
 	value = Boss.currentHealth
 	
 	var tween = create_tween()
