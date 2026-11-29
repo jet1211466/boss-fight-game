@@ -14,7 +14,7 @@ func _physics_process(_delta: float) -> void:
 	processMovement()
 	move_and_slide()
 	
-	if Input.is_action_just_pressed("shoot") and gunCooldown.is_stopped():
+	if Input.is_action_pressed("shoot") and gunCooldown.is_stopped():
 		shootBullet()
 		gunCooldown.start()
 

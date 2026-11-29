@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dunhe0h6ogubs" path="res://scenes/boss.tscn" id="3_mueyb"]
 [ext_resource type="Script" uid="uid://cslexe15r4vss" path="res://scripts/progress_bar.gd" id="5_byl7a"]
 [ext_resource type="Script" uid="uid://3df6pi1j4xlv" path="res://scripts/player_health_bar.gd" id="7_3o5e3"]
+[ext_resource type="PackedScene" uid="uid://b6wqxkcb0t5yp" path="res://scenes/pause_background.tscn" id="7_wbf06"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_s17tx"]
 
@@ -32,6 +33,7 @@ texture = ExtResource("1_wrs2e")
 position = Vector2(592, 536)
 
 [node name="music" type="AudioStreamPlayer" parent="." unique_id=1837625844]
+process_mode = 3
 stream = ExtResource("2_jiv1s")
 volume_db = -6.117
 autoplay = true
@@ -84,3 +86,6 @@ offset_bottom = 48.0
 theme_override_styles/background = SubResource("StyleBoxFlat_pq7qv")
 theme_override_styles/fill = SubResource("StyleBoxFlat_wbf06")
 show_percentage = false
+
+[node name="pauseBackground" parent="." unique_id=880254894 instance=ExtResource("7_wbf06")]
+visible = false

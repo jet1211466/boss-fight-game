@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b6wqxkcb0t5yp"]
+
+[ext_resource type="Script" uid="uid://bprqxkhaf8rg5" path="res://scripts/pause_background.gd" id="1_akqov"]
+[ext_resource type="Texture2D" uid="uid://djp7sqfc618qp" path="res://sprites/pauseBG.png" id="1_iys7y"]
+
+[node name="pauseBackground" type="CanvasLayer" unique_id=880254894]
+process_mode = 3
+script = ExtResource("1_akqov")
+
+[node name="pauseBGSprite" type="Sprite2D" parent="." unique_id=2122534704]
+modulate = Color(1, 1, 1, 0)
+scale = Vector2(30, 30)
+texture = ExtResource("1_iys7y")
