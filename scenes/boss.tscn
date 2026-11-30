@@ -6,11 +6,13 @@
 [ext_resource type="Script" uid="uid://u6un387krrdu" path="res://scripts/warning_beam.gd" id="4_qnbj4"]
 [ext_resource type="Texture2D" uid="uid://b0754ejxar4ow" path="res://sprites/hurtsquare.png" id="5_r3bxh"]
 [ext_resource type="Script" uid="uid://lvebvtrgguvy" path="res://scripts/hurt_square.gd" id="6_wqpjq"]
+[ext_resource type="AudioStream" uid="uid://ckmp0flhffj4l" path="res://music/bossmeowSFX.wav" id="7_2cdgk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kfxs2"]
 size = Vector2(112, 112)
 
 [node name="boss" type="CharacterBody2D" unique_id=12582126]
+scale = Vector2(1e-05, 1e-05)
 script = ExtResource("1_neq0i")
 
 [node name="bossSprite" type="Sprite2D" parent="." unique_id=718893992]
@@ -43,3 +45,10 @@ autostart = true
 [node name="bossMovementTimer" type="Timer" parent="." unique_id=1823280866]
 wait_time = 2.0
 one_shot = true
+
+[node name="bladeRainTimer" type="Timer" parent="." unique_id=1884061753]
+one_shot = true
+
+[node name="bossDeathSFX" type="AudioStreamPlayer" parent="." unique_id=1443954111]
+stream = ExtResource("7_2cdgk")
+volume_db = -5.506

@@ -1,21 +1,28 @@
 extends CharacterBody2D
-class_name boss
+class_name bossGrumbleton
 signal healthChanged
 
 const BLADE = preload("res://scenes/blade.tscn")
 @onready var hurtSquare = $hurtSquare
+@onready var bossDeathSFX = $bossDeathSFX
 var currentHealth = 500
+var isDead: bool = false
 
 func _ready() -> void:
+	spawnAnimation()
 	$bossAttackTimer.timeout.connect(onTimerTimeout)
 
 
 func _physics_process(_delta: float) -> void:
 	move_and_slide()
+	if currentHealth == 0 and not isDead:
+		isDead = true
+		death()
 
 func hurt():
-	healthChanged.emit()
-	hurtSquare.flash()
+	if currentHealth >= 0:
+		healthChanged.emit()
+		hurtSquare.flash()
 
 func onTimerTimeout() -> void:
 	print("timer fired")
@@ -113,10 +120,28 @@ func middleBlade():
 		
 
 
-	
+
 func bladeRain():
 	print("blade rain")
-	
+	var beam = $warningBeam
+	var bladesPos = [Vector2(160, -160), Vector2(640, -160), Vector2(1000, -160)]
+	var bladeRainTimer = $bladeRainTimer
+	for i in range(2):
+		for pos in bladesPos:
+			var beamPos = pos + Vector2(0, 500)
+			var blade = BLADE.instantiate()
+			blade.position.x = pos.x + (i * 200)
+			blade.position.y = pos.y
+			beam.top_level = true
+			beam.global_position = beamPos
+			beam.beamAnimation()
+			get_tree().current_scene.add_child(blade)
+			bladeRainTimer.start()
+			await bladeRainTimer.timeout
+
+
+
+
 func rest():
 	print("rest")
 	if global_position == Vector2(576.0, 184.0):
@@ -124,3 +149,19 @@ func rest():
 	else:
 		var tween = create_tween()
 		tween.tween_property(self, "position", Vector2(576.0, 184.0), 0.5)
+
+
+
+func death():
+	bossDeathSFX.play()
+	var tween = create_tween()
+	tween.tween_property(self, "scale", Vector2(1.2, 1.2), 0.2)
+	tween.tween_property(self, "scale", Vector2(0, 0), 0.5)
+	await bossDeathSFX.finished
+	tween.tween_callback(queue_free)
+
+
+func spawnAnimation():
+	var tween = create_tween()
+	tween.tween_property(self, "scale", Vector2(1.2, 1.2), 0.5)
+	tween.tween_property(self, "scale", Vector2(1, 1), 0.5)

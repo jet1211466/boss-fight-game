@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://btfond6675rx6" path="res://scripts/resume.gd" id="3_rxqrq"]
 [ext_resource type="Script" uid="uid://c4o5a44gfp7fb" path="res://scripts/shop.gd" id="4_idj2c"]
 [ext_resource type="Script" uid="uid://bvhjrxgah6y8r" path="res://scripts/quit.gd" id="5_j3cyo"]
+[ext_resource type="Script" uid="uid://hhqvrir4vxxf" path="res://scripts/settings.gd" id="5_quk7s"]
 
 [node name="pauseBackground" type="CanvasLayer" unique_id=880254894]
 process_mode = 3
@@ -14,6 +15,13 @@ script = ExtResource("1_akqov")
 modulate = Color(1, 1, 1, 0)
 scale = Vector2(30, 30)
 texture = ExtResource("1_iys7y")
+
+[node name="Label" type="Label" parent="." unique_id=895074554]
+offset_right = 1152.0
+offset_bottom = 288.0
+text = "Paused"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=374932105]
 offset_right = 1152.0
@@ -34,6 +42,12 @@ layout_mode = 2
 text = "Shop"
 script = ExtResource("4_idj2c")
 
+[node name="settings" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1345499972]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "Settings"
+script = ExtResource("5_quk7s")
+
 [node name="quit" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1377843035]
 custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
@@ -42,4 +56,5 @@ script = ExtResource("5_j3cyo")
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/resume" to="CenterContainer/VBoxContainer/resume" method="_on_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/shop" to="CenterContainer/VBoxContainer/shop" method="_on_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/settings" to="CenterContainer/VBoxContainer/settings" method="_on_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/quit" to="CenterContainer/VBoxContainer/quit" method="_on_pressed"]

@@ -8,7 +8,7 @@ func _process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if body is boss:
+	if body is bossGrumbleton:
 		body.currentHealth -= 5
 		body.hurt()
 		queue_free()

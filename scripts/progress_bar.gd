@@ -1,5 +1,5 @@
 extends ProgressBar
-@onready var Boss: boss = $"../boss"
+@onready var Boss: bossGrumbleton = $"../boss"
 @onready var label = $Label
 @onready var animationBar = $animationBar
 
@@ -20,3 +20,7 @@ func _on_boss_health_changed():
 	var tween = create_tween()
 	tween.tween_interval(0.2)
 	tween.tween_property(animationBar, "value", Boss.currentHealth, 0.4)
+	
+	
+func _physics_process(delta: float) -> void:
+	global_position = Boss.global_position - Vector2(260, 140)

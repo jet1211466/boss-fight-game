@@ -1,10 +1,11 @@
 extends CanvasLayer
 var playAnimation = false
 var alreadyPaused = false
+var isTransitioning = false
 @onready var pauseBGSprite = $pauseBGSprite
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("pause") and alreadyPaused == false:
+	if event.is_action_pressed("pause") and not alreadyPaused and not isTransitioning:
 		handleEscape()
 
 
@@ -20,14 +21,20 @@ func toggle_pause():
 	get_tree().paused = pauseStatus
 	triggerAnimation()
 
+
 func triggerAnimation():
 	if playAnimation and get_tree().paused:
+		isTransitioning = true
 		visible = true
 		pauseBGSprite.modulate.a = 0.0
-		var tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		var tween = create_tween()
 		tween.tween_property(pauseBGSprite, "modulate:a", 0.8, 0.1)
+		await tween.finished
+		isTransitioning = false
 	elif playAnimation and not get_tree().paused:
-		var tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		isTransitioning = true
+		var tween = create_tween()
 		tween.tween_property(pauseBGSprite, "modulate:a", 0.0, 0.1)
 		await tween.finished
 		visible = false
+		isTransitioning = false

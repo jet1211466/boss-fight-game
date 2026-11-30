@@ -20,3 +20,8 @@ func _on_player_health_changed():
 	var tween = create_tween()
 	tween.tween_interval(0.2)
 	tween.tween_property(animationBar, "value", player.currentHealth, 0.4)
+	
+	
+	
+func _physics_process(delta: float) -> void:
+	global_position = player.global_position - Vector2(70, 50)
