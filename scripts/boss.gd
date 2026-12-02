@@ -25,130 +25,136 @@ func hurt():
 		hurtSquare.flash()
 
 func onTimerTimeout() -> void:
-	print("timer fired")
-	var choice = randi_range(0, 4)
-	
-	if choice == 0:
-		leftBlade()
-	elif choice == 1:
-		rightBlade()
-	elif choice == 2:
-		middleBlade()
-	elif choice == 3:
-		bladeRain()
-	elif choice == 4:
-		rest()
+	if not isDead:
+		print("timer fired")
+		var choice = randi_range(0, 4)
+		
+		if choice == 0:
+			leftBlade()
+		elif choice == 1:
+			rightBlade()
+		elif choice == 2:
+			middleBlade()
+		elif choice == 3:
+			bladeRain()
+		elif choice == 4:
+			rest()
 		
 
 
 func leftBlade():
-	print("left blade")
-	var tween = create_tween()
-	var blade_spawn_pos = global_position - Vector2(250, 350)
-	var beam_spawn_pos = blade_spawn_pos + Vector2(0, 500)
-	var blade = BLADE.instantiate()
-	var beam = $warningBeam
-	var movementTimer = $bossMovementTimer
+	if not isDead:
+		print("left blade")
+		var tween = create_tween()
+		var blade_spawn_pos = global_position - Vector2(250, 350)
+		var beam_spawn_pos = blade_spawn_pos + Vector2(0, 500)
+		var blade = BLADE.instantiate()
+		var beam = $warningBeam
+		var movementTimer = $bossMovementTimer
 	
 
-	tween.tween_property(self, "position:x", 826, 0.4)
-	movementTimer.start()
-	get_tree().current_scene.add_child(blade)
-	blade.global_position = blade_spawn_pos
-
-	beam.top_level = true
-	beam.global_position = beam_spawn_pos
-	beam.beamAnimation()
-	
-	await movementTimer.timeout
-	tween = create_tween()
-	tween.tween_property(self, "position:x", 576, 0.4)
-	
-func rightBlade():
-	print("right blade")
-	var tween = create_tween()
-	var blade_spawn_pos = global_position + Vector2(250, 0) - Vector2(0, 350)
-	var beam_spawn_pos = blade_spawn_pos + Vector2(0, 500)
-	var blade = BLADE.instantiate()
-	var beam = $warningBeam
-	var movementTimer = $bossMovementTimer
-	
-
-	tween.tween_property(self, "position:x", 250, 0.4)
-	movementTimer.start()
-	
-	get_tree().current_scene.add_child(blade)
-	blade.global_position = blade_spawn_pos
-
-	beam.top_level = true
-	beam.global_position = beam_spawn_pos
-	beam.beamAnimation()
-	
-	await movementTimer.timeout
-	tween = create_tween()
-	tween.tween_property(self, "position:x", 576, 0.4)
-	
-func middleBlade():
-	print("middle blade")
-	var tween = create_tween()
-	var left_or_right = randi_range(0, 1)
-	var blade_spawn_pos = global_position - Vector2(0, 350)
-	var beam_spawn_pos = blade_spawn_pos + Vector2(0, 500)
-	var blade = BLADE.instantiate()
-	var beam = $warningBeam
-	var movementTimer = $bossMovementTimer
-
-	get_tree().current_scene.add_child(blade)
-	blade.global_position = blade_spawn_pos
-
-	beam.top_level = true
-	beam.global_position = beam_spawn_pos
-	beam.beamAnimation()
-
-	if left_or_right == 0:
-		tween.tween_property(self, "position:x", 250, 0.4)
-		movementTimer.start()
-		await movementTimer.timeout
-		tween = create_tween()
-		tween.tween_property(self, "position:x", 576, 0.4)
-	elif left_or_right == 1:
 		tween.tween_property(self, "position:x", 826, 0.4)
 		movementTimer.start()
+		get_tree().current_scene.add_child(blade)
+		blade.global_position = blade_spawn_pos
+
+		beam.top_level = true
+		beam.global_position = beam_spawn_pos
+		beam.beamAnimation()
+		
 		await movementTimer.timeout
 		tween = create_tween()
 		tween.tween_property(self, "position:x", 576, 0.4)
+	
+func rightBlade():
+	if not isDead:
+		print("right blade")
+		var tween = create_tween()
+		var blade_spawn_pos = global_position + Vector2(250, 0) - Vector2(0, 350)
+		var beam_spawn_pos = blade_spawn_pos + Vector2(0, 500)
+		var blade = BLADE.instantiate()
+		var beam = $warningBeam
+		var movementTimer = $bossMovementTimer
+		
+
+		tween.tween_property(self, "position:x", 250, 0.4)
+		movementTimer.start()
+		
+		get_tree().current_scene.add_child(blade)
+		blade.global_position = blade_spawn_pos
+
+		beam.top_level = true
+		beam.global_position = beam_spawn_pos
+		beam.beamAnimation()
+		
+		await movementTimer.timeout
+		tween = create_tween()
+		tween.tween_property(self, "position:x", 576, 0.4)
+	
+func middleBlade():
+	if not isDead:
+		print("middle blade")
+		var tween = create_tween()
+		var left_or_right = randi_range(0, 1)
+		var blade_spawn_pos = global_position - Vector2(0, 350)
+		var beam_spawn_pos = blade_spawn_pos + Vector2(0, 500)
+		var blade = BLADE.instantiate()
+		var beam = $warningBeam
+		var movementTimer = $bossMovementTimer
+
+		get_tree().current_scene.add_child(blade)
+		blade.global_position = blade_spawn_pos
+
+		beam.top_level = true
+		beam.global_position = beam_spawn_pos
+		beam.beamAnimation()
+
+		if left_or_right == 0:
+			tween.tween_property(self, "position:x", 250, 0.4)
+			movementTimer.start()
+			await movementTimer.timeout
+			tween = create_tween()
+			tween.tween_property(self, "position:x", 576, 0.4)
+		elif left_or_right == 1:
+			tween.tween_property(self, "position:x", 826, 0.4)
+			movementTimer.start()
+			await movementTimer.timeout
+			tween = create_tween()
+			tween.tween_property(self, "position:x", 576, 0.4)
 		
 
 
 
 func bladeRain():
-	print("blade rain")
-	var beam = $warningBeam
-	var bladesPos = [Vector2(160, -160), Vector2(640, -160), Vector2(1000, -160)]
-	var bladeRainTimer = $bladeRainTimer
-	for i in range(2):
-		for pos in bladesPos:
-			var beamPos = pos + Vector2(0, 500)
-			var blade = BLADE.instantiate()
-			blade.position.x = pos.x + (i * 200)
-			blade.position.y = pos.y
-			beam.top_level = true
-			beam.global_position = beamPos
-			beam.beamAnimation()
-			get_tree().current_scene.add_child(blade)
-			bladeRainTimer.start()
-			await bladeRainTimer.timeout
+	if not isDead:
+		print("blade rain")
+		var beam = $warningBeam
+		var bladesPos = [Vector2(160, -160), Vector2(640, -160), Vector2(1000, -160)]
+		var bladeRainTimer = $bladeRainTimer
+		for i in range(2):
+			for pos in bladesPos:
+				var beamPos = pos + Vector2(0, 500)
+				var blade = BLADE.instantiate()
+				blade.position.x = pos.x + (i * 200)
+				blade.position.y = pos.y
+				beam.top_level = true
+				beam.global_position = beamPos
+				beam.beamAnimation()
+				get_tree().current_scene.add_child(blade)
+				bladeRainTimer.start()
+				await bladeRainTimer.timeout
 
 
 
 
 func rest():
-	print("rest")
-	if global_position == Vector2(576.0, 184.0):
-		pass
-	else:
-		var tween = create_tween()
-		tween.tween_property(self, "position", Vector2(576.0, 184.0), 0.5)
+	if not isDead:
+		print("rest")
+		if global_position == Vector2(576.0, 184.0):
+			pass
+		else:
+			var tween = create_tween()
+			tween.tween_property(self, "position", Vector2(576.0, 184.0), 0.5)
 
 
 

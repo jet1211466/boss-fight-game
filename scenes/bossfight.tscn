@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://bhy4esd8s2adv" path="res://sprites/galaxycat.jpg" id="1_3o5e3"]
 [ext_resource type="PackedScene" uid="uid://bl1j6p8m5t3c5" path="res://scenes/player.tscn" id="1_xmt2e"]
-[ext_resource type="AudioStream" uid="uid://cjctrfqslcrug" path="res://music/8bit Dungeon Boss.mp3" id="2_jiv1s"]
 [ext_resource type="PackedScene" uid="uid://dunhe0h6ogubs" path="res://scenes/boss.tscn" id="3_mueyb"]
 [ext_resource type="PackedScene" uid="uid://rxbmywndd4id" path="res://scenes/boss_health_bar.tscn" id="5_3o5e3"]
 [ext_resource type="PackedScene" uid="uid://c4cobjl8xdq0l" path="res://scenes/player_health_bar.tscn" id="6_wbf06"]
@@ -18,12 +17,6 @@ texture = ExtResource("1_3o5e3")
 
 [node name="player" parent="." unique_id=38956447 instance=ExtResource("1_xmt2e")]
 position = Vector2(592, 536)
-
-[node name="music" type="AudioStreamPlayer" parent="." unique_id=1837625844]
-process_mode = 3
-stream = ExtResource("2_jiv1s")
-volume_db = -6.117
-autoplay = true
 
 [node name="boss" parent="." unique_id=12582126 instance=ExtResource("3_mueyb")]
 position = Vector2(576, 184)

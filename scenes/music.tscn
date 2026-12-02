@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dvv1g246lcslc"]
+
+[ext_resource type="AudioStream" uid="uid://cjctrfqslcrug" path="res://music/8bit Dungeon Boss.mp3" id="1_05ggv"]
+
+[node name="music" type="AudioStreamPlayer" unique_id=991361968]
+process_mode = 3
+stream = ExtResource("1_05ggv")
+volume_db = -6.117
+autoplay = true
