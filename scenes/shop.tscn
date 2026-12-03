@@ -1,3 +1,53 @@
 [gd_scene format=3 uid="uid://bpcbnmh261rtc"]
 
-[node name="shop" type="Node2D" unique_id=1919704002]
+[node name="shop" type="Control" unique_id=281990319]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="guns" type="VBoxContainer" parent="." unique_id=2145808890]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 48.0
+offset_right = 504.0
+offset_bottom = 712.0
+
+[node name="Label" type="Label" parent="guns" unique_id=715306588]
+layout_mode = 2
+text = "Guns"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="guns" unique_id=539543161]
+layout_mode = 2
+text = "Choco Chip Cookie Pistol"
+
+[node name="Button2" type="Button" parent="guns" unique_id=935632299]
+layout_mode = 2
+text = "Strawberry Cookie Shotgun"
+
+[node name="Button3" type="Button" parent="guns" unique_id=796683453]
+layout_mode = 2
+text = "Vanilla Cookie Minigun"
+
+[node name="items" type="VBoxContainer" parent="." unique_id=1253139289]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 240.0
+offset_right = 504.0
+offset_bottom = 376.0
+
+[node name="Label" type="Label" parent="items" unique_id=1497602483]
+layout_mode = 2
+text = "Items"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="items" unique_id=248462908]
+layout_mode = 2
+text = "Apple"
+
+[node name="Button2" type="Button" parent="items" unique_id=1298302528]
+layout_mode = 2
+text = "Burrito"
