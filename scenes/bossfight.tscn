@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cfjr13vj1vfqw"]
 
 [ext_resource type="Texture2D" uid="uid://bhy4esd8s2adv" path="res://sprites/galaxycat.jpg" id="1_3o5e3"]
+[ext_resource type="Texture2D" uid="uid://duo5r2a1nqb04" path="res://sprites/maxwelljaxwellidk.png" id="1_wbf06"]
 [ext_resource type="PackedScene" uid="uid://bl1j6p8m5t3c5" path="res://scenes/player.tscn" id="1_xmt2e"]
 [ext_resource type="PackedScene" uid="uid://dunhe0h6ogubs" path="res://scenes/boss.tscn" id="3_mueyb"]
 [ext_resource type="PackedScene" uid="uid://rxbmywndd4id" path="res://scenes/boss_health_bar.tscn" id="5_3o5e3"]
@@ -8,6 +9,18 @@
 [ext_resource type="PackedScene" uid="uid://b6wqxkcb0t5yp" path="res://scenes/pause_background.tscn" id="7_wbf06"]
 
 [node name="bossfight" type="Node2D" unique_id=463273865]
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1327510476]
+scroll_offset = Vector2(744, 552)
+repeat_size = Vector2(50, 50)
+autoscroll = Vector2(-50, 30)
+repeat_times = 50
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=792419170]
+modulate = Color(0.58431375, 0.8235294, 0.87058824, 0.0627451)
+position = Vector2(15.190994, 16.191002)
+scale = Vector2(0.46278143, 0.4940312)
+texture = ExtResource("1_wbf06")
 
 [node name="background" type="Sprite2D" parent="." unique_id=1490261330]
 visible = false
