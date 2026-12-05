@@ -1,6 +1,14 @@
 [gd_scene format=3 uid="uid://bpcbnmh261rtc"]
 
-[ext_resource type="PackedScene" uid="uid://bu5qf7barbqx8" path="res://scenes/background.tscn" id="1_lx5au"]
+[ext_resource type="Texture2D" uid="uid://uj3g5jrtuppn" path="res://sprites/chocolatecookie.png" id="1_lx5au"]
+[ext_resource type="Script" uid="uid://behua2y61pttj" path="res://scripts/buy.gd" id="2_1l46r"]
+[ext_resource type="Texture2D" uid="uid://emsnw0mnns64" path="res://sprites/strawberrycookie.png" id="2_xfvoa"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lx5au"]
+bg_color = Color(0.23485667, 0.23889166, 0.23532385, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xfvoa"]
+bg_color = Color(0.2928703, 0.6859498, 0.35186076, 1)
 
 [node name="shop" type="Control" unique_id=281990319]
 layout_mode = 3
@@ -55,3 +63,81 @@ text = "Apple"
 [node name="Button2" type="Button" parent="items" unique_id=1298302528]
 layout_mode = 2
 text = "Burrito"
+
+[node name="chococookie" type="TextureRect" parent="." unique_id=1082508163]
+texture_filter = 1
+layout_mode = 0
+offset_left = 712.0
+offset_top = 48.0
+offset_right = 1024.0
+offset_bottom = 344.0
+texture = ExtResource("1_lx5au")
+
+[node name="illustrationTitle" type="Label" parent="chococookie" unique_id=1598675022]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 280.0
+offset_right = 297.0
+offset_bottom = 312.0
+theme_override_font_sizes/font_size = 23
+text = "Choco Chip Cookie Pistol"
+
+[node name="illustrationDescription" type="Label" parent="chococookie" unique_id=9172159]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 328.0
+offset_right = 235.0
+offset_bottom = 351.0
+text = "Shoots single bullets!"
+
+[node name="buy" type="Button" parent="chococookie" unique_id=193951090]
+layout_mode = 0
+offset_left = -16.0
+offset_top = 408.0
+offset_right = 328.0
+offset_bottom = 512.0
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_lx5au")
+theme_override_styles/hover = SubResource("StyleBoxFlat_xfvoa")
+text = "BOUGHT"
+script = ExtResource("2_1l46r")
+
+[node name="strawberrycookie" type="TextureRect" parent="." unique_id=479777168]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 712.0
+offset_top = 48.0
+offset_right = 1024.0
+offset_bottom = 344.0
+texture = ExtResource("2_xfvoa")
+
+[node name="illustrationTitle" type="Label" parent="strawberrycookie" unique_id=1921785676]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 280.0
+offset_right = 310.0
+offset_bottom = 312.0
+theme_override_font_sizes/font_size = 23
+text = "Strawberry Cookie Shotgun"
+
+[node name="illustrationDescription" type="Label" parent="strawberrycookie" unique_id=374867618]
+layout_mode = 0
+offset_left = -24.0
+offset_top = 328.0
+offset_right = 347.0
+offset_bottom = 377.0
+text = "Shoots multiple bullets, who doesn't want a gun
+ that shoots multiple cookies?"
+horizontal_alignment = 1
+
+[node name="buy" type="Button" parent="strawberrycookie" unique_id=1316066324]
+layout_mode = 0
+offset_left = -16.0
+offset_top = 408.0
+offset_right = 328.0
+offset_bottom = 512.0
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_lx5au")
+theme_override_styles/hover = SubResource("StyleBoxFlat_xfvoa")
+text = "BUY - 50G"
