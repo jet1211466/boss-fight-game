@@ -3,6 +3,8 @@ var playAnimation = false
 var alreadyPaused = false
 var isTransitioning = false
 @onready var pauseBGSprite = $pauseBGSprite
+@onready var fadeinBG = $"../fadein/fadeincolor"
+@onready var shopButton = $CenterContainer/VBoxContainer/shop
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause") and not alreadyPaused and not isTransitioning:
@@ -38,3 +40,7 @@ func triggerAnimation():
 		await tween.finished
 		visible = false
 		isTransitioning = false
+
+
+func _on_shop_shop_pressed() -> void:
+	fadeinBG.trigger()

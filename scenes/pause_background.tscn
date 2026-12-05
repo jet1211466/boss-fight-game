@@ -56,5 +56,6 @@ script = ExtResource("5_j3cyo")
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/resume" to="CenterContainer/VBoxContainer/resume" method="_on_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/shop" to="CenterContainer/VBoxContainer/shop" method="_on_pressed"]
+[connection signal="shopPressed" from="CenterContainer/VBoxContainer/shop" to="." method="_on_shop_shop_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/settings" to="CenterContainer/VBoxContainer/settings" method="_on_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/quit" to="CenterContainer/VBoxContainer/quit" method="_on_pressed"]

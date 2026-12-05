@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://bpcbnmh261rtc"]
 
+[ext_resource type="PackedScene" uid="uid://bu5qf7barbqx8" path="res://scenes/background.tscn" id="1_032fp"]
 [ext_resource type="Texture2D" uid="uid://uj3g5jrtuppn" path="res://sprites/chocolatecookie.png" id="1_lx5au"]
 [ext_resource type="Script" uid="uid://behua2y61pttj" path="res://scripts/buy.gd" id="2_1l46r"]
 [ext_resource type="Texture2D" uid="uid://emsnw0mnns64" path="res://sprites/strawberrycookie.png" id="2_xfvoa"]
+[ext_resource type="Script" uid="uid://clxly45gm1gi5" path="res://scripts/fadeoutcolor.gd" id="5_2fc2m"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lx5au"]
 bg_color = Color(0.23485667, 0.23889166, 0.23532385, 1)
@@ -18,7 +20,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="background" parent="." unique_id=610201537 instance=ExtResource("1_lx5au")]
+[node name="background" parent="." unique_id=610201537 instance=ExtResource("1_032fp")]
 
 [node name="guns" type="VBoxContainer" parent="." unique_id=2145808890]
 layout_mode = 0
@@ -141,3 +143,11 @@ theme_override_font_sizes/font_size = 45
 theme_override_styles/normal = SubResource("StyleBoxFlat_lx5au")
 theme_override_styles/hover = SubResource("StyleBoxFlat_xfvoa")
 text = "BUY - 50G"
+
+[node name="fadeout" type="CanvasLayer" parent="." unique_id=729289069]
+
+[node name="fadeoutcolor" type="ColorRect" parent="fadeout" unique_id=2025531588]
+offset_right = 1152.0
+offset_bottom = 656.0
+color = Color(0, 0, 0, 1)
+script = ExtResource("5_2fc2m")
