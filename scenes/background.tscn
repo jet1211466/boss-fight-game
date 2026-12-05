@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bu5qf7barbqx8"]
+
+[ext_resource type="Texture2D" uid="uid://duo5r2a1nqb04" path="res://sprites/maxwelljaxwellidk.png" id="1_bkp1e"]
+
+[node name="background" type="Parallax2D" unique_id=610201537]
+process_mode = 3
+scroll_offset = Vector2(744, 552)
+repeat_size = Vector2(50, 50)
+autoscroll = Vector2(-50, 30)
+repeat_times = 50
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=23994243]
+modulate = Color(0.58431375, 0.8235294, 0.87058824, 0.0627451)
+position = Vector2(15.190994, 16.191002)
+scale = Vector2(0.46278143, 0.4940312)
+texture = ExtResource("1_bkp1e")
