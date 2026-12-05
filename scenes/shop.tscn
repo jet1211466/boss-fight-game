@@ -4,13 +4,15 @@
 [ext_resource type="Texture2D" uid="uid://uj3g5jrtuppn" path="res://sprites/chocolatecookie.png" id="1_lx5au"]
 [ext_resource type="Script" uid="uid://behua2y61pttj" path="res://scripts/buy.gd" id="2_1l46r"]
 [ext_resource type="Texture2D" uid="uid://emsnw0mnns64" path="res://sprites/strawberrycookie.png" id="2_xfvoa"]
+[ext_resource type="Script" uid="uid://c6n7ssuvr1fcn" path="res://scripts/chococookie.gd" id="3_8r1wq"]
 [ext_resource type="Script" uid="uid://clxly45gm1gi5" path="res://scripts/fadeoutcolor.gd" id="5_2fc2m"]
+[ext_resource type="Script" uid="uid://b0e70qqpypokp" path="res://scripts/buystrawberry.gd" id="6_ajxib"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lx5au"]
-bg_color = Color(0.23485667, 0.23889166, 0.23532385, 1)
+bg_color = Color(0.53288686, 0.68325895, 0.5569752, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xfvoa"]
-bg_color = Color(0.2928703, 0.6859498, 0.35186076, 1)
+bg_color = Color(0.41602653, 0.5562873, 0.43901154, 1)
 
 [node name="shop" type="Control" unique_id=281990319]
 layout_mode = 3
@@ -73,38 +75,43 @@ offset_left = 712.0
 offset_top = 48.0
 offset_right = 1024.0
 offset_bottom = 344.0
+rotation = -0.08726646
+pivot_offset = Vector2(152, 152)
 texture = ExtResource("1_lx5au")
+script = ExtResource("3_8r1wq")
 
-[node name="illustrationTitle" type="Label" parent="chococookie" unique_id=1598675022]
+[node name="info" type="VBoxContainer" parent="chococookie" unique_id=502368308]
+top_level = true
 layout_mode = 0
-offset_left = 24.0
-offset_top = 280.0
-offset_right = 297.0
-offset_bottom = 312.0
+offset_left = 728.0
+offset_top = 328.0
+offset_right = 1001.0
+offset_bottom = 506.0
+theme_override_constants/separation = 30
+
+[node name="text" type="VBoxContainer" parent="chococookie/info" unique_id=427279267]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="illustrationTitle" type="Label" parent="chococookie/info/text" unique_id=1598675022]
+layout_mode = 2
 theme_override_font_sizes/font_size = 23
 text = "Choco Chip Cookie Pistol"
 
-[node name="illustrationDescription" type="Label" parent="chococookie" unique_id=9172159]
-layout_mode = 0
-offset_left = 72.0
-offset_top = 328.0
-offset_right = 235.0
-offset_bottom = 351.0
+[node name="illustrationDescription" type="Label" parent="chococookie/info/text" unique_id=9172159]
+layout_mode = 2
 text = "Shoots single bullets!"
+horizontal_alignment = 1
 
-[node name="buy" type="Button" parent="chococookie" unique_id=193951090]
-layout_mode = 0
-offset_left = -16.0
-offset_top = 408.0
-offset_right = 328.0
-offset_bottom = 512.0
+[node name="buychocolate" type="Button" parent="chococookie/info" unique_id=193951090]
+layout_mode = 2
 theme_override_font_sizes/font_size = 45
 theme_override_styles/normal = SubResource("StyleBoxFlat_lx5au")
 theme_override_styles/hover = SubResource("StyleBoxFlat_xfvoa")
 text = "BOUGHT"
 script = ExtResource("2_1l46r")
 
-[node name="strawberrycookie" type="TextureRect" parent="." unique_id=479777168]
+[node name="strawberrycookie" type="TextureRect" parent="." unique_id=1605813678]
 visible = false
 texture_filter = 1
 layout_mode = 0
@@ -112,42 +119,90 @@ offset_left = 712.0
 offset_top = 48.0
 offset_right = 1024.0
 offset_bottom = 344.0
+rotation = -0.08726646
+pivot_offset = Vector2(152, 152)
 texture = ExtResource("2_xfvoa")
+script = ExtResource("3_8r1wq")
 
-[node name="illustrationTitle" type="Label" parent="strawberrycookie" unique_id=1921785676]
+[node name="info" type="VBoxContainer" parent="strawberrycookie" unique_id=1596761782]
+top_level = true
 layout_mode = 0
-offset_left = 8.0
-offset_top = 280.0
-offset_right = 310.0
-offset_bottom = 312.0
+offset_left = 712.0
+offset_top = 328.0
+offset_right = 1014.0
+offset_bottom = 506.0
+theme_override_constants/separation = 30
+
+[node name="text" type="VBoxContainer" parent="strawberrycookie/info" unique_id=629689839]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="illustrationTitle" type="Label" parent="strawberrycookie/info/text" unique_id=1661883723]
+layout_mode = 2
 theme_override_font_sizes/font_size = 23
 text = "Strawberry Cookie Shotgun"
 
-[node name="illustrationDescription" type="Label" parent="strawberrycookie" unique_id=374867618]
-layout_mode = 0
-offset_left = -24.0
-offset_top = 328.0
-offset_right = 347.0
-offset_bottom = 377.0
-text = "Shoots multiple bullets, who doesn't want a gun
- that shoots multiple cookies?"
+[node name="illustrationDescription" type="Label" parent="strawberrycookie/info/text" unique_id=716538843]
+layout_mode = 2
+text = "Who doesn't want multiple cookies?"
 horizontal_alignment = 1
 
-[node name="buy" type="Button" parent="strawberrycookie" unique_id=1316066324]
-layout_mode = 0
-offset_left = -16.0
-offset_top = 408.0
-offset_right = 328.0
-offset_bottom = 512.0
+[node name="buystrawberry" type="Button" parent="strawberrycookie/info" unique_id=871712565]
+layout_mode = 2
 theme_override_font_sizes/font_size = 45
 theme_override_styles/normal = SubResource("StyleBoxFlat_lx5au")
 theme_override_styles/hover = SubResource("StyleBoxFlat_xfvoa")
-text = "BUY - 50G"
+text = "BUY"
+script = ExtResource("6_ajxib")
+
+[node name="vanillacookie" type="TextureRect" parent="." unique_id=203198909]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 712.0
+offset_top = 48.0
+offset_right = 1024.0
+offset_bottom = 344.0
+rotation = -0.08726646
+pivot_offset = Vector2(152, 152)
+texture = ExtResource("2_xfvoa")
+script = ExtResource("3_8r1wq")
+
+[node name="info" type="VBoxContainer" parent="vanillacookie" unique_id=1680760264]
+top_level = true
+layout_mode = 0
+offset_left = 736.0
+offset_top = 328.0
+offset_right = 1009.0
+offset_bottom = 506.0
+theme_override_constants/separation = 30
+
+[node name="text" type="VBoxContainer" parent="vanillacookie/info" unique_id=1204796903]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="illustrationTitle" type="Label" parent="vanillacookie/info/text" unique_id=882935638]
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+text = "Strawberry Cookie Shotgun"
+
+[node name="illustrationDescription" type="Label" parent="vanillacookie/info/text" unique_id=212251128]
+layout_mode = 2
+text = "Who doesn't want multiple cookies?"
+horizontal_alignment = 1
+
+[node name="buystrawberry" type="Button" parent="vanillacookie/info" unique_id=1566406286]
+layout_mode = 2
+text = "Buy"
 
 [node name="fadeout" type="CanvasLayer" parent="." unique_id=729289069]
 
 [node name="fadeoutcolor" type="ColorRect" parent="fadeout" unique_id=2025531588]
 offset_right = 1152.0
 offset_bottom = 656.0
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
 script = ExtResource("5_2fc2m")
+
+[connection signal="mouse_entered" from="strawberrycookie/info/buystrawberry" to="strawberrycookie/info/buystrawberry" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="strawberrycookie/info/buystrawberry" to="strawberrycookie/info/buystrawberry" method="_on_mouse_exited"]
