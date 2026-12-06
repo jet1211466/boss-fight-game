@@ -4,9 +4,15 @@
 [ext_resource type="Texture2D" uid="uid://uj3g5jrtuppn" path="res://sprites/chocolatecookie.png" id="1_lx5au"]
 [ext_resource type="Script" uid="uid://behua2y61pttj" path="res://scripts/buy.gd" id="2_1l46r"]
 [ext_resource type="Texture2D" uid="uid://emsnw0mnns64" path="res://sprites/strawberrycookie.png" id="2_xfvoa"]
+[ext_resource type="Script" uid="uid://5q07g574q5pv" path="res://scripts/choco_chip_button.gd" id="2_y6sft"]
 [ext_resource type="Script" uid="uid://c6n7ssuvr1fcn" path="res://scripts/chococookie.gd" id="3_8r1wq"]
+[ext_resource type="Script" uid="uid://cdj2m7q776v8f" path="res://scripts/strawberry_button.gd" id="3_heatd"]
+[ext_resource type="Script" uid="uid://dfg8dusv4h7f7" path="res://scripts/item_preview_manager.gd" id="3_m4ofw"]
+[ext_resource type="Script" uid="uid://b1h53dj61mkym" path="res://scripts/vanilla_button.gd" id="4_24it5"]
 [ext_resource type="Script" uid="uid://clxly45gm1gi5" path="res://scripts/fadeoutcolor.gd" id="5_2fc2m"]
 [ext_resource type="Script" uid="uid://b0e70qqpypokp" path="res://scripts/buystrawberry.gd" id="6_ajxib"]
+[ext_resource type="Texture2D" uid="uid://b5ncb2bu77gnd" path="res://sprites/vanillacookie.png" id="10_1v8qu"]
+[ext_resource type="Script" uid="uid://coqrkaqcr6k85" path="res://scripts/buyvanilla.gd" id="11_44xle"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lx5au"]
 bg_color = Color(0.53288686, 0.68325895, 0.5569752, 1)
@@ -36,17 +42,20 @@ layout_mode = 2
 text = "Guns"
 horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="guns" unique_id=539543161]
+[node name="chocoChipButton" type="Button" parent="guns" unique_id=539543161]
 layout_mode = 2
 text = "Choco Chip Cookie Pistol"
+script = ExtResource("2_y6sft")
 
-[node name="Button2" type="Button" parent="guns" unique_id=935632299]
+[node name="strawberryButton" type="Button" parent="guns" unique_id=935632299]
 layout_mode = 2
 text = "Strawberry Cookie Shotgun"
+script = ExtResource("3_heatd")
 
-[node name="Button3" type="Button" parent="guns" unique_id=796683453]
+[node name="vanillaButton" type="Button" parent="guns" unique_id=796683453]
 layout_mode = 2
 text = "Vanilla Cookie Minigun"
+script = ExtResource("4_24it5")
 
 [node name="items" type="VBoxContainer" parent="." unique_id=1253139289]
 layout_mode = 0
@@ -68,7 +77,18 @@ text = "Apple"
 layout_mode = 2
 text = "Burrito"
 
-[node name="chococookie" type="TextureRect" parent="." unique_id=1082508163]
+[node name="itemPreviewManager" type="Control" parent="." unique_id=1675903484]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_m4ofw")
+
+[node name="chococookie" type="Control" parent="itemPreviewManager" unique_id=1681118824]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="chocoCookieSprite" type="TextureRect" parent="itemPreviewManager/chococookie" unique_id=1082508163]
 texture_filter = 1
 layout_mode = 0
 offset_left = 712.0
@@ -80,8 +100,7 @@ pivot_offset = Vector2(152, 152)
 texture = ExtResource("1_lx5au")
 script = ExtResource("3_8r1wq")
 
-[node name="info" type="VBoxContainer" parent="chococookie" unique_id=502368308]
-top_level = true
+[node name="info" type="VBoxContainer" parent="itemPreviewManager/chococookie" unique_id=502368308]
 layout_mode = 0
 offset_left = 728.0
 offset_top = 328.0
@@ -89,21 +108,21 @@ offset_right = 1001.0
 offset_bottom = 506.0
 theme_override_constants/separation = 30
 
-[node name="text" type="VBoxContainer" parent="chococookie/info" unique_id=427279267]
+[node name="text" type="VBoxContainer" parent="itemPreviewManager/chococookie/info" unique_id=427279267]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="illustrationTitle" type="Label" parent="chococookie/info/text" unique_id=1598675022]
+[node name="illustrationTitle" type="Label" parent="itemPreviewManager/chococookie/info/text" unique_id=1598675022]
 layout_mode = 2
 theme_override_font_sizes/font_size = 23
 text = "Choco Chip Cookie Pistol"
 
-[node name="illustrationDescription" type="Label" parent="chococookie/info/text" unique_id=9172159]
+[node name="illustrationDescription" type="Label" parent="itemPreviewManager/chococookie/info/text" unique_id=9172159]
 layout_mode = 2
 text = "Shoots single bullets!"
 horizontal_alignment = 1
 
-[node name="buychocolate" type="Button" parent="chococookie/info" unique_id=193951090]
+[node name="buychocolate" type="Button" parent="itemPreviewManager/chococookie/info" unique_id=193951090]
 layout_mode = 2
 theme_override_font_sizes/font_size = 45
 theme_override_styles/normal = SubResource("StyleBoxFlat_lx5au")
@@ -111,8 +130,13 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_xfvoa")
 text = "BOUGHT"
 script = ExtResource("2_1l46r")
 
-[node name="strawberrycookie" type="TextureRect" parent="." unique_id=1605813678]
+[node name="strawberrycookie" type="Control" parent="itemPreviewManager" unique_id=1580908224]
 visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="strawberryCookieSprite" type="TextureRect" parent="itemPreviewManager/strawberrycookie" unique_id=1605813678]
 texture_filter = 1
 layout_mode = 0
 offset_left = 712.0
@@ -124,8 +148,7 @@ pivot_offset = Vector2(152, 152)
 texture = ExtResource("2_xfvoa")
 script = ExtResource("3_8r1wq")
 
-[node name="info" type="VBoxContainer" parent="strawberrycookie" unique_id=1596761782]
-top_level = true
+[node name="info" type="VBoxContainer" parent="itemPreviewManager/strawberrycookie" unique_id=1596761782]
 layout_mode = 0
 offset_left = 712.0
 offset_top = 328.0
@@ -133,21 +156,21 @@ offset_right = 1014.0
 offset_bottom = 506.0
 theme_override_constants/separation = 30
 
-[node name="text" type="VBoxContainer" parent="strawberrycookie/info" unique_id=629689839]
+[node name="text" type="VBoxContainer" parent="itemPreviewManager/strawberrycookie/info" unique_id=629689839]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="illustrationTitle" type="Label" parent="strawberrycookie/info/text" unique_id=1661883723]
+[node name="illustrationTitle" type="Label" parent="itemPreviewManager/strawberrycookie/info/text" unique_id=1661883723]
 layout_mode = 2
 theme_override_font_sizes/font_size = 23
 text = "Strawberry Cookie Shotgun"
 
-[node name="illustrationDescription" type="Label" parent="strawberrycookie/info/text" unique_id=716538843]
+[node name="illustrationDescription" type="Label" parent="itemPreviewManager/strawberrycookie/info/text" unique_id=716538843]
 layout_mode = 2
 text = "Who doesn't want multiple cookies?"
 horizontal_alignment = 1
 
-[node name="buystrawberry" type="Button" parent="strawberrycookie/info" unique_id=871712565]
+[node name="buystrawberry" type="Button" parent="itemPreviewManager/strawberrycookie/info" unique_id=1255620306]
 layout_mode = 2
 theme_override_font_sizes/font_size = 45
 theme_override_styles/normal = SubResource("StyleBoxFlat_lx5au")
@@ -155,8 +178,13 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_xfvoa")
 text = "BUY"
 script = ExtResource("6_ajxib")
 
-[node name="vanillacookie" type="TextureRect" parent="." unique_id=203198909]
+[node name="vanillacookie" type="Control" parent="itemPreviewManager" unique_id=870365904]
 visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="vanillaCookieSprite" type="TextureRect" parent="itemPreviewManager/vanillacookie" unique_id=203198909]
 texture_filter = 1
 layout_mode = 0
 offset_left = 712.0
@@ -165,11 +193,10 @@ offset_right = 1024.0
 offset_bottom = 344.0
 rotation = -0.08726646
 pivot_offset = Vector2(152, 152)
-texture = ExtResource("2_xfvoa")
+texture = ExtResource("10_1v8qu")
 script = ExtResource("3_8r1wq")
 
-[node name="info" type="VBoxContainer" parent="vanillacookie" unique_id=1680760264]
-top_level = true
+[node name="info" type="VBoxContainer" parent="itemPreviewManager/vanillacookie" unique_id=1680760264]
 layout_mode = 0
 offset_left = 736.0
 offset_top = 328.0
@@ -177,23 +204,27 @@ offset_right = 1009.0
 offset_bottom = 506.0
 theme_override_constants/separation = 30
 
-[node name="text" type="VBoxContainer" parent="vanillacookie/info" unique_id=1204796903]
+[node name="text" type="VBoxContainer" parent="itemPreviewManager/vanillacookie/info" unique_id=1204796903]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="illustrationTitle" type="Label" parent="vanillacookie/info/text" unique_id=882935638]
+[node name="illustrationTitle" type="Label" parent="itemPreviewManager/vanillacookie/info/text" unique_id=882935638]
 layout_mode = 2
 theme_override_font_sizes/font_size = 23
-text = "Strawberry Cookie Shotgun"
+text = "Vanilla Cookie Minigun"
 
-[node name="illustrationDescription" type="Label" parent="vanillacookie/info/text" unique_id=212251128]
+[node name="illustrationDescription" type="Label" parent="itemPreviewManager/vanillacookie/info/text" unique_id=212251128]
 layout_mode = 2
-text = "Who doesn't want multiple cookies?"
+text = "So many vanilla cookies!!11!1!g"
 horizontal_alignment = 1
 
-[node name="buystrawberry" type="Button" parent="vanillacookie/info" unique_id=1566406286]
+[node name="buyvanilla" type="Button" parent="itemPreviewManager/vanillacookie/info" unique_id=209128569]
 layout_mode = 2
-text = "Buy"
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_lx5au")
+theme_override_styles/hover = SubResource("StyleBoxFlat_xfvoa")
+text = "BUY"
+script = ExtResource("11_44xle")
 
 [node name="fadeout" type="CanvasLayer" parent="." unique_id=729289069]
 
@@ -204,5 +235,10 @@ mouse_filter = 2
 color = Color(0, 0, 0, 1)
 script = ExtResource("5_2fc2m")
 
-[connection signal="mouse_entered" from="strawberrycookie/info/buystrawberry" to="strawberrycookie/info/buystrawberry" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="strawberrycookie/info/buystrawberry" to="strawberrycookie/info/buystrawberry" method="_on_mouse_exited"]
+[connection signal="pressed" from="guns/chocoChipButton" to="guns/chocoChipButton" method="_on_pressed"]
+[connection signal="pressed" from="guns/strawberryButton" to="guns/strawberryButton" method="_on_pressed"]
+[connection signal="pressed" from="guns/vanillaButton" to="guns/vanillaButton" method="_on_pressed"]
+[connection signal="mouse_entered" from="itemPreviewManager/strawberrycookie/info/buystrawberry" to="itemPreviewManager/strawberrycookie/info/buystrawberry" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="itemPreviewManager/strawberrycookie/info/buystrawberry" to="itemPreviewManager/strawberrycookie/info/buystrawberry" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="itemPreviewManager/vanillacookie/info/buyvanilla" to="itemPreviewManager/vanillacookie/info/buyvanilla" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="itemPreviewManager/vanillacookie/info/buyvanilla" to="itemPreviewManager/vanillacookie/info/buyvanilla" method="_on_mouse_exited"]
