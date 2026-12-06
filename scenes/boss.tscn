@@ -11,19 +11,34 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kfxs2"]
 size = Vector2(112, 112)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xcuk0"]
+bg_color = Color(0.6, 0.6, 0.6, 0.42352942)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [node name="boss" type="CharacterBody2D" unique_id=12582126]
 scale = Vector2(1e-05, 1e-05)
 script = ExtResource("1_neq0i")
 
 [node name="bossSprite" type="Sprite2D" parent="." unique_id=718893992]
 texture_filter = 1
-position = Vector2(-2.3841858e-06, -1.9073486e-06)
+position = Vector2(0, 5.8181815)
 scale = Vector2(2.7272725, 2.7272725)
 texture = ExtResource("2_2cdgk")
 
 [node name="bossCollision" type="CollisionShape2D" parent="." unique_id=1864400062]
+position = Vector2(0, 5.8181815)
 scale = Vector2(1.5, 1.5)
 shape = SubResource("RectangleShape2D_kfxs2")
+
+[node name="Panel" type="Panel" parent="." unique_id=296835573]
+offset_left = -78.545456
+offset_top = -110.545456
+offset_right = 75.63635
+offset_bottom = -90.181816
+theme_override_styles/panel = SubResource("StyleBoxFlat_xcuk0")
 
 [node name="Label" type="Label" parent="." unique_id=1573836373]
 offset_left = -66.90909
@@ -41,7 +56,7 @@ script = ExtResource("4_qnbj4")
 
 [node name="hurtSquare" type="Sprite2D" parent="." unique_id=1358170261]
 modulate = Color(1, 1, 1, 0)
-position = Vector2(1.9073486e-06, 1.9073486e-06)
+position = Vector2(6.7762636e-21, 5.8181815)
 scale = Vector2(2.75, 2.75)
 texture = ExtResource("5_r3bxh")
 script = ExtResource("6_wqpjq")

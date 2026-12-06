@@ -11,7 +11,7 @@
 [node name="bossfight" type="Node2D" unique_id=463273865]
 
 [node name="background" parent="." unique_id=610201537 instance=ExtResource("1_s17tx")]
-scroll_offset = Vector2(96, 0)
+scroll_offset = Vector2(896, 336)
 
 [node name="player" parent="." unique_id=38956447 instance=ExtResource("1_xmt2e")]
 position = Vector2(592, 536)
@@ -29,6 +29,7 @@ visible = false
 [node name="fadein" type="CanvasLayer" parent="." unique_id=996180307]
 process_mode = 3
 layer = 2
+visible = false
 
 [node name="fadeincolor" type="ColorRect" parent="fadein" unique_id=1225559841]
 process_mode = 3

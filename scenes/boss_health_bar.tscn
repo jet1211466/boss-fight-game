@@ -6,12 +6,24 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s17tx"]
 bg_color = Color(2.0696223e-06, 0.71370023, 0.14726537, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pq7qv"]
 bg_color = Color(0.74886566, 0, 0.09611628, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wbf06"]
 bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [node name="bossHealthBar" type="ProgressBar" unique_id=2100345793]
 offset_left = 320.0

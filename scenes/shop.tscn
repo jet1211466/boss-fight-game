@@ -10,9 +10,17 @@
 [ext_resource type="Script" uid="uid://dfg8dusv4h7f7" path="res://scripts/item_preview_manager.gd" id="3_m4ofw"]
 [ext_resource type="Script" uid="uid://b1h53dj61mkym" path="res://scripts/vanilla_button.gd" id="4_24it5"]
 [ext_resource type="Script" uid="uid://clxly45gm1gi5" path="res://scripts/fadeoutcolor.gd" id="5_2fc2m"]
+[ext_resource type="Script" uid="uid://bldsvcug6syrj" path="res://scripts/apple_button.gd" id="5_5u241"]
+[ext_resource type="Script" uid="uid://imw0fhcvxfcg" path="res://scripts/burrito_button.gd" id="6_68utx"]
 [ext_resource type="Script" uid="uid://b0e70qqpypokp" path="res://scripts/buystrawberry.gd" id="6_ajxib"]
+[ext_resource type="Script" uid="uid://b2ntyg7qysuef" path="res://scripts/apple_sprite.gd" id="9_7mqwv"]
+[ext_resource type="Texture2D" uid="uid://csd25qlbt7hyj" path="res://sprites/apple .png" id="9_gobkm"]
 [ext_resource type="Texture2D" uid="uid://b5ncb2bu77gnd" path="res://sprites/vanillacookie.png" id="10_1v8qu"]
 [ext_resource type="Script" uid="uid://coqrkaqcr6k85" path="res://scripts/buyvanilla.gd" id="11_44xle"]
+[ext_resource type="Script" uid="uid://cwpjhy14unxtk" path="res://scripts/buyapple.gd" id="11_j14q8"]
+[ext_resource type="Texture2D" uid="uid://dmkkvqmf8wsum" path="res://sprites/burrito.png" id="17_pqync"]
+[ext_resource type="Script" uid="uid://dad120e7l0tiu" path="res://scripts/burrito_sprite.gd" id="18_yuijs"]
+[ext_resource type="Script" uid="uid://digr5mlu8vxcd" path="res://scripts/buyburrito.gd" id="19_aa4hd"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j14q8"]
 bg_color = Color(0.39215687, 0.54509807, 0.6156863, 0.52156866)
@@ -113,13 +121,15 @@ layout_mode = 2
 text = "Items"
 horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="itemSelecterManager/items" unique_id=248462908]
+[node name="appleButton" type="Button" parent="itemSelecterManager/items" unique_id=248462908]
 layout_mode = 2
 text = "Apple"
+script = ExtResource("5_5u241")
 
-[node name="Button2" type="Button" parent="itemSelecterManager/items" unique_id=1298302528]
+[node name="burritoButton" type="Button" parent="itemSelecterManager/items" unique_id=1298302528]
 layout_mode = 2
 text = "Burrito"
+script = ExtResource("6_68utx")
 
 [node name="itemPreviewManager" type="Control" parent="." unique_id=1675903484]
 anchors_preset = 0
@@ -298,7 +308,127 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_xfvoa")
 text = "BUY"
 script = ExtResource("11_44xle")
 
+[node name="apple" type="Control" parent="itemPreviewManager" unique_id=945364530]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="appleSprite" type="TextureRect" parent="itemPreviewManager/apple" unique_id=1053825036]
+texture_filter = 1
+layout_mode = 0
+offset_left = 712.0
+offset_top = 35.0
+offset_right = 1012.0
+offset_bottom = 325.0
+rotation = -0.08726646
+pivot_offset = Vector2(152, 152)
+texture = ExtResource("9_gobkm")
+script = ExtResource("9_7mqwv")
+
+[node name="infobackground" type="Panel" parent="itemPreviewManager/apple" unique_id=415275724]
+layout_mode = 0
+offset_left = 712.0
+offset_top = 336.0
+offset_right = 1016.0
+offset_bottom = 520.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_24it5")
+
+[node name="info" type="VBoxContainer" parent="itemPreviewManager/apple" unique_id=710146745]
+layout_mode = 0
+offset_left = 728.0
+offset_top = 344.0
+offset_right = 1001.0
+offset_bottom = 522.0
+theme_override_constants/separation = 30
+
+[node name="text" type="VBoxContainer" parent="itemPreviewManager/apple/info" unique_id=238311849]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="illustrationTitle" type="Label" parent="itemPreviewManager/apple/info/text" unique_id=687708619]
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+text = "Apple"
+horizontal_alignment = 1
+
+[node name="illustrationDescription" type="Label" parent="itemPreviewManager/apple/info/text" unique_id=1152445094]
+layout_mode = 2
+text = "Heals +10HP!"
+horizontal_alignment = 1
+
+[node name="buyapple" type="Button" parent="itemPreviewManager/apple/info" unique_id=1355049965]
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_lx5au")
+theme_override_styles/hover = SubResource("StyleBoxFlat_xfvoa")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_gobkm")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_7mqwv")
+text = "BUY"
+script = ExtResource("11_j14q8")
+
+[node name="burrito" type="Control" parent="itemPreviewManager" unique_id=1790859184]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="burritoSprite" type="TextureRect" parent="itemPreviewManager/burrito" unique_id=869418288]
+texture_filter = 1
+layout_mode = 0
+offset_left = 712.0
+offset_top = 35.0
+offset_right = 1012.0
+offset_bottom = 325.0
+rotation = -0.08726646
+pivot_offset = Vector2(152, 152)
+texture = ExtResource("17_pqync")
+script = ExtResource("18_yuijs")
+
+[node name="infobackground" type="Panel" parent="itemPreviewManager/burrito" unique_id=1028435925]
+layout_mode = 0
+offset_left = 712.0
+offset_top = 336.0
+offset_right = 1016.0
+offset_bottom = 544.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_24it5")
+
+[node name="info" type="VBoxContainer" parent="itemPreviewManager/burrito" unique_id=1184956482]
+layout_mode = 0
+offset_left = 728.0
+offset_top = 344.0
+offset_right = 1001.0
+offset_bottom = 522.0
+theme_override_constants/separation = 30
+
+[node name="text" type="VBoxContainer" parent="itemPreviewManager/burrito/info" unique_id=1981462347]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="illustrationTitle" type="Label" parent="itemPreviewManager/burrito/info/text" unique_id=196847401]
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+text = "Burrito"
+horizontal_alignment = 1
+
+[node name="illustrationDescription" type="Label" parent="itemPreviewManager/burrito/info/text" unique_id=1164588702]
+layout_mode = 2
+text = "Grants a shield that deflects
+everything for 10 seconds!"
+horizontal_alignment = 1
+
+[node name="buyburrito" type="Button" parent="itemPreviewManager/burrito/info" unique_id=937781576]
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_lx5au")
+theme_override_styles/hover = SubResource("StyleBoxFlat_xfvoa")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_gobkm")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_7mqwv")
+text = "BUY"
+script = ExtResource("19_aa4hd")
+
 [node name="fadeout" type="CanvasLayer" parent="." unique_id=729289069]
+visible = false
 
 [node name="fadeoutcolor" type="ColorRect" parent="fadeout" unique_id=2025531588]
 offset_right = 1152.0
@@ -310,7 +440,12 @@ script = ExtResource("5_2fc2m")
 [connection signal="pressed" from="itemSelecterManager/guns/chocoChipButton" to="itemSelecterManager/guns/chocoChipButton" method="_on_pressed"]
 [connection signal="pressed" from="itemSelecterManager/guns/strawberryButton" to="itemSelecterManager/guns/strawberryButton" method="_on_pressed"]
 [connection signal="pressed" from="itemSelecterManager/guns/vanillaButton" to="itemSelecterManager/guns/vanillaButton" method="_on_pressed"]
+[connection signal="pressed" from="itemSelecterManager/items/appleButton" to="itemSelecterManager/items/appleButton" method="_on_pressed"]
+[connection signal="pressed" from="itemSelecterManager/items/burritoButton" to="itemSelecterManager/items/burritoButton" method="_on_pressed"]
 [connection signal="mouse_entered" from="itemPreviewManager/strawberrycookie/info/buystrawberry" to="itemPreviewManager/strawberrycookie/info/buystrawberry" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="itemPreviewManager/strawberrycookie/info/buystrawberry" to="itemPreviewManager/strawberrycookie/info/buystrawberry" method="_on_mouse_exited"]
 [connection signal="mouse_entered" from="itemPreviewManager/vanillacookie/info/buyvanilla" to="itemPreviewManager/vanillacookie/info/buyvanilla" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="itemPreviewManager/vanillacookie/info/buyvanilla" to="itemPreviewManager/vanillacookie/info/buyvanilla" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="itemPreviewManager/apple/info/buyapple" to="itemPreviewManager/apple/info/buyapple" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="itemPreviewManager/apple/info/buyapple" to="itemPreviewManager/apple/info/buyapple" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="itemPreviewManager/burrito/info/buyburrito" to="itemPreviewManager/burrito/info/buyburrito" method="_on_mouse_entered"]

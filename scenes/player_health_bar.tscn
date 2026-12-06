@@ -2,23 +2,35 @@
 
 [ext_resource type="Script" uid="uid://3df6pi1j4xlv" path="res://scripts/player_health_bar.gd" id="1_axbfd"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3o5e3"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_axbfd"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s17tx"]
 bg_color = Color(2.0696223e-06, 0.71370023, 0.14726537, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pq7qv"]
 bg_color = Color(0.74886566, 0, 0.09611628, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wbf06"]
 bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [node name="playerHealthBar" type="ProgressBar" unique_id=18112612]
 offset_left = 24.0
 offset_top = 576.0
 offset_right = 152.0
 offset_bottom = 600.0
-theme_override_styles/background = SubResource("StyleBoxEmpty_3o5e3")
+theme_override_styles/background = SubResource("StyleBoxEmpty_axbfd")
 theme_override_styles/fill = SubResource("StyleBoxFlat_s17tx")
 value = 100.0
 show_percentage = false

@@ -23,6 +23,6 @@ func _on_boss_health_changed():
 	
 	
 func _physics_process(delta: float) -> void:
-	global_position = Boss.global_position - Vector2(260, 150)
+	global_position = Boss.global_position - Vector2(260, 160)
 	if Boss.currentHealth == 0:
 		queue_free()
