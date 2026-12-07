@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="funny boss fight"
-run/main_scene="uid://cfjr13vj1vfqw"
+run/main_scene="uid://xg4uqb6sj170"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

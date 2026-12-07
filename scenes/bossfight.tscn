@@ -5,8 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://dunhe0h6ogubs" path="res://scenes/boss.tscn" id="3_mueyb"]
 [ext_resource type="PackedScene" uid="uid://rxbmywndd4id" path="res://scenes/boss_health_bar.tscn" id="5_3o5e3"]
 [ext_resource type="PackedScene" uid="uid://c4cobjl8xdq0l" path="res://scenes/player_health_bar.tscn" id="6_wbf06"]
-[ext_resource type="Script" uid="uid://dlkj4ji8604r2" path="res://scripts/fadein.gd" id="7_3o5e3"]
+[ext_resource type="PackedScene" uid="uid://s4oqm4sann2f" path="res://scenes/fadein.tscn" id="7_3o5e3"]
 [ext_resource type="PackedScene" uid="uid://b6wqxkcb0t5yp" path="res://scenes/pause_background.tscn" id="7_wbf06"]
+[ext_resource type="PackedScene" uid="uid://bprhkgxx7t2yp" path="res://scenes/fadeout.tscn" id="8_wbf06"]
 
 [node name="bossfight" type="Node2D" unique_id=463273865]
 
@@ -26,14 +27,7 @@ position = Vector2(576, 184)
 [node name="pauseBackground" parent="." unique_id=880254894 instance=ExtResource("7_wbf06")]
 visible = false
 
-[node name="fadein" type="CanvasLayer" parent="." unique_id=996180307]
-process_mode = 3
-layer = 2
+[node name="fadein" parent="." unique_id=243522536 instance=ExtResource("7_3o5e3")]
 
-[node name="fadeincolor" type="ColorRect" parent="fadein" unique_id=1225559841]
-process_mode = 3
-offset_right = 1152.0
-offset_bottom = 648.0
-mouse_filter = 2
-color = Color(0, 0, 0, 1)
-script = ExtResource("7_3o5e3")
+[node name="fadeout" parent="." unique_id=1746565657 instance=ExtResource("8_wbf06")]
+visible = true

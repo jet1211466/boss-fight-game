@@ -3,13 +3,13 @@
 [ext_resource type="PackedScene" uid="uid://bu5qf7barbqx8" path="res://scenes/background.tscn" id="1_032fp"]
 [ext_resource type="Texture2D" uid="uid://uj3g5jrtuppn" path="res://sprites/chocolatecookie.png" id="1_lx5au"]
 [ext_resource type="Script" uid="uid://behua2y61pttj" path="res://scripts/buy.gd" id="2_1l46r"]
+[ext_resource type="FontFile" uid="uid://cvp6f3tl7i1jt" path="res://fonts/HappyMonkey-Regular.ttf" id="2_ru2r1"]
 [ext_resource type="Texture2D" uid="uid://emsnw0mnns64" path="res://sprites/strawberrycookie.png" id="2_xfvoa"]
 [ext_resource type="Script" uid="uid://5q07g574q5pv" path="res://scripts/choco_chip_button.gd" id="2_y6sft"]
 [ext_resource type="Script" uid="uid://c6n7ssuvr1fcn" path="res://scripts/chococookie.gd" id="3_8r1wq"]
 [ext_resource type="Script" uid="uid://cdj2m7q776v8f" path="res://scripts/strawberry_button.gd" id="3_heatd"]
 [ext_resource type="Script" uid="uid://dfg8dusv4h7f7" path="res://scripts/item_preview_manager.gd" id="3_m4ofw"]
 [ext_resource type="Script" uid="uid://b1h53dj61mkym" path="res://scripts/vanilla_button.gd" id="4_24it5"]
-[ext_resource type="Script" uid="uid://clxly45gm1gi5" path="res://scripts/fadeoutcolor.gd" id="5_2fc2m"]
 [ext_resource type="Script" uid="uid://bldsvcug6syrj" path="res://scripts/apple_button.gd" id="5_5u241"]
 [ext_resource type="Script" uid="uid://imw0fhcvxfcg" path="res://scripts/burrito_button.gd" id="6_68utx"]
 [ext_resource type="Script" uid="uid://b0e70qqpypokp" path="res://scripts/buystrawberry.gd" id="6_ajxib"]
@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://dmkkvqmf8wsum" path="res://sprites/burrito.png" id="17_pqync"]
 [ext_resource type="Script" uid="uid://dad120e7l0tiu" path="res://scripts/burrito_sprite.gd" id="18_yuijs"]
 [ext_resource type="Script" uid="uid://digr5mlu8vxcd" path="res://scripts/buyburrito.gd" id="19_aa4hd"]
+[ext_resource type="PackedScene" uid="uid://bprhkgxx7t2yp" path="res://scenes/fadeout.tscn" id="22_ru2r1"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j14q8"]
 bg_color = Color(0.39215687, 0.54509807, 0.6156863, 0.52156866)
@@ -91,21 +92,25 @@ offset_bottom = 712.0
 
 [node name="Label" type="Label" parent="itemSelecterManager/guns" unique_id=715306588]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ru2r1")
 text = "Guns"
 horizontal_alignment = 1
 
 [node name="chocoChipButton" type="Button" parent="itemSelecterManager/guns" unique_id=539543161]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ru2r1")
 text = "Choco Chip Cookie Pistol"
 script = ExtResource("2_y6sft")
 
 [node name="strawberryButton" type="Button" parent="itemSelecterManager/guns" unique_id=935632299]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ru2r1")
 text = "Strawberry Cookie Shotgun"
 script = ExtResource("3_heatd")
 
 [node name="vanillaButton" type="Button" parent="itemSelecterManager/guns" unique_id=796683453]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ru2r1")
 text = "Vanilla Cookie Minigun"
 script = ExtResource("4_24it5")
 
@@ -118,16 +123,19 @@ offset_bottom = 376.0
 
 [node name="Label" type="Label" parent="itemSelecterManager/items" unique_id=1497602483]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ru2r1")
 text = "Items"
 horizontal_alignment = 1
 
 [node name="appleButton" type="Button" parent="itemSelecterManager/items" unique_id=248462908]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ru2r1")
 text = "Apple"
 script = ExtResource("5_5u241")
 
 [node name="burritoButton" type="Button" parent="itemSelecterManager/items" unique_id=1298302528]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ru2r1")
 text = "Burrito"
 script = ExtResource("6_68utx")
 
@@ -177,16 +185,19 @@ theme_override_constants/separation = 10
 
 [node name="illustrationTitle" type="Label" parent="itemPreviewManager/chococookie/info/text" unique_id=1598675022]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ru2r1")
 theme_override_font_sizes/font_size = 23
 text = "Choco Chip Cookie Pistol"
 
 [node name="illustrationDescription" type="Label" parent="itemPreviewManager/chococookie/info/text" unique_id=9172159]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ru2r1")
 text = "Shoots single bullets!"
 horizontal_alignment = 1
 
 [node name="buychocolate" type="Button" parent="itemPreviewManager/chococookie/info" unique_id=193951090]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ru2r1")
 theme_override_font_sizes/font_size = 45
 theme_override_styles/normal = SubResource("StyleBoxFlat_lx5au")
 theme_override_styles/hover = SubResource("StyleBoxFlat_xfvoa")
@@ -196,7 +207,6 @@ text = "BOUGHT"
 script = ExtResource("2_1l46r")
 
 [node name="strawberrycookie" type="Control" parent="itemPreviewManager" unique_id=1580908224]
-visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -215,17 +225,17 @@ script = ExtResource("3_8r1wq")
 
 [node name="infobackground" type="Panel" parent="itemPreviewManager/strawberrycookie" unique_id=809480160]
 layout_mode = 0
-offset_left = 696.0
+offset_left = 688.0
 offset_top = 336.0
-offset_right = 1032.0
+offset_right = 1040.0
 offset_bottom = 520.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_24it5")
 
 [node name="info" type="VBoxContainer" parent="itemPreviewManager/strawberrycookie" unique_id=1596761782]
 layout_mode = 0
-offset_left = 712.0
+offset_left = 704.0
 offset_top = 344.0
-offset_right = 1014.0
+offset_right = 1027.0
 offset_bottom = 522.0
 theme_override_constants/separation = 30
 
@@ -235,16 +245,19 @@ theme_override_constants/separation = 10
 
 [node name="illustrationTitle" type="Label" parent="itemPreviewManager/strawberrycookie/info/text" unique_id=1661883723]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ru2r1")
 theme_override_font_sizes/font_size = 23
 text = "Strawberry Cookie Shotgun"
 
 [node name="illustrationDescription" type="Label" parent="itemPreviewManager/strawberrycookie/info/text" unique_id=716538843]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ru2r1")
 text = "Who doesn't want multiple cookies?"
 horizontal_alignment = 1
 
 [node name="buystrawberry" type="Button" parent="itemPreviewManager/strawberrycookie/info" unique_id=1255620306]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ru2r1")
 theme_override_font_sizes/font_size = 45
 theme_override_styles/normal = SubResource("StyleBoxFlat_lx5au")
 theme_override_styles/hover = SubResource("StyleBoxFlat_xfvoa")
@@ -291,17 +304,20 @@ theme_override_constants/separation = 10
 
 [node name="illustrationTitle" type="Label" parent="itemPreviewManager/vanillacookie/info/text" unique_id=882935638]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ru2r1")
 theme_override_font_sizes/font_size = 23
 text = "Vanilla Cookie Minigun"
 horizontal_alignment = 1
 
 [node name="illustrationDescription" type="Label" parent="itemPreviewManager/vanillacookie/info/text" unique_id=212251128]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ru2r1")
 text = "So many vanilla cookies!!11!1!g"
 horizontal_alignment = 1
 
 [node name="buyvanilla" type="Button" parent="itemPreviewManager/vanillacookie/info" unique_id=209128569]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ru2r1")
 theme_override_font_sizes/font_size = 45
 theme_override_styles/normal = SubResource("StyleBoxFlat_lx5au")
 theme_override_styles/hover = SubResource("StyleBoxFlat_xfvoa")
@@ -348,17 +364,20 @@ theme_override_constants/separation = 10
 
 [node name="illustrationTitle" type="Label" parent="itemPreviewManager/apple/info/text" unique_id=687708619]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ru2r1")
 theme_override_font_sizes/font_size = 23
 text = "Apple"
 horizontal_alignment = 1
 
 [node name="illustrationDescription" type="Label" parent="itemPreviewManager/apple/info/text" unique_id=1152445094]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ru2r1")
 text = "Heals +10HP!"
 horizontal_alignment = 1
 
 [node name="buyapple" type="Button" parent="itemPreviewManager/apple/info" unique_id=1355049965]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ru2r1")
 theme_override_font_sizes/font_size = 45
 theme_override_styles/normal = SubResource("StyleBoxFlat_lx5au")
 theme_override_styles/hover = SubResource("StyleBoxFlat_xfvoa")
@@ -407,18 +426,21 @@ theme_override_constants/separation = 10
 
 [node name="illustrationTitle" type="Label" parent="itemPreviewManager/burrito/info/text" unique_id=196847401]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ru2r1")
 theme_override_font_sizes/font_size = 23
 text = "Burrito"
 horizontal_alignment = 1
 
 [node name="illustrationDescription" type="Label" parent="itemPreviewManager/burrito/info/text" unique_id=1164588702]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ru2r1")
 text = "Grants a shield that deflects
 everything for 10 seconds!"
 horizontal_alignment = 1
 
 [node name="buyburrito" type="Button" parent="itemPreviewManager/burrito/info" unique_id=937781576]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ru2r1")
 theme_override_font_sizes/font_size = 45
 theme_override_styles/normal = SubResource("StyleBoxFlat_lx5au")
 theme_override_styles/hover = SubResource("StyleBoxFlat_xfvoa")
@@ -427,14 +449,8 @@ theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_7mqwv")
 text = "BUY"
 script = ExtResource("19_aa4hd")
 
-[node name="fadeout" type="CanvasLayer" parent="." unique_id=729289069]
-
-[node name="fadeoutcolor" type="ColorRect" parent="fadeout" unique_id=2025531588]
-offset_right = 1152.0
-offset_bottom = 656.0
-mouse_filter = 2
-color = Color(0, 0, 0, 1)
-script = ExtResource("5_2fc2m")
+[node name="fadeout" parent="." unique_id=1746565657 instance=ExtResource("22_ru2r1")]
+visible = true
 
 [connection signal="pressed" from="itemSelecterManager/guns/chocoChipButton" to="itemSelecterManager/guns/chocoChipButton" method="_on_pressed"]
 [connection signal="pressed" from="itemSelecterManager/guns/strawberryButton" to="itemSelecterManager/guns/strawberryButton" method="_on_pressed"]

@@ -2,7 +2,30 @@
 
 [ext_resource type="PackedScene" uid="uid://bu5qf7barbqx8" path="res://scenes/background.tscn" id="1_5mbse"]
 [ext_resource type="Texture2D" uid="uid://duo5r2a1nqb04" path="res://sprites/maxwelljaxwellidk.png" id="2_natt5"]
+[ext_resource type="Texture2D" uid="uid://35eea5d45fyq" path="res://sprites/catseat.png" id="2_r3g3c"]
+[ext_resource type="FontFile" uid="uid://cvp6f3tl7i1jt" path="res://fonts/HappyMonkey-Regular.ttf" id="2_s5g8n"]
 [ext_resource type="Script" uid="uid://duu2447t42o5w" path="res://scripts/jax.gd" id="3_r3g3c"]
+[ext_resource type="Script" uid="uid://bk5pm553odu3u" path="res://scripts/play.gd" id="6_7yvfd"]
+[ext_resource type="Script" uid="uid://m7ua4cwram2c" path="res://scripts/shopbutton.gd" id="7_dfy5j"]
+[ext_resource type="Script" uid="uid://cf1ikw7rtdeh6" path="res://scripts/settingsbutton.gd" id="8_85riq"]
+[ext_resource type="Script" uid="uid://cr3pai1vcmsj0" path="res://scripts/quitbutton.gd" id="9_wf3n4"]
+[ext_resource type="PackedScene" uid="uid://bprhkgxx7t2yp" path="res://scenes/fadeout.tscn" id="10_h73c4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7yvfd"]
+bg_color = Color(0.4392157, 0.63529414, 0.69803923, 0.63529414)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s5g8n"]
+bg_color = Color(0.5176471, 0.60784316, 0.7254902, 0.8156863)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_85riq"]
+bg_color = Color(0.50884366, 0.6049507, 0.75616145, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dfy5j"]
+bg_color = Color(0.5176471, 0.60784316, 0.7254902, 0.8901961)
 
 [node name="mainmenu" type="Control" unique_id=1636977253]
 layout_mode = 3
@@ -14,40 +37,112 @@ grow_vertical = 2
 
 [node name="background" parent="." unique_id=610201537 instance=ExtResource("1_5mbse")]
 
+[node name="titlepanl" type="Panel" parent="." unique_id=556891178]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 112.0
+offset_right = 1120.0
+offset_bottom = 248.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_7yvfd")
+
+[node name="gamtitle" type="RichTextLabel" parent="." unique_id=1790036161]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 112.0
+offset_right = 1176.0
+offset_bottom = 304.0
+theme_override_fonts/normal_font = ExtResource("2_s5g8n")
+theme_override_font_sizes/normal_font_size = 100
+bbcode_enabled = true
+text = "[shake rate=20.0 level=5 connected=1]cat boss fight game![/shake]"
+
+[node name="catseat" type="TextureRect" parent="." unique_id=1512671717]
+texture_filter = 1
+layout_mode = 0
+offset_left = 48.0
+offset_top = 440.0
+offset_right = 264.0
+offset_bottom = 648.0
+texture = ExtResource("2_r3g3c")
+
+[node name="catseat2" type="TextureRect" parent="." unique_id=706931930]
+texture_filter = 1
+layout_mode = 0
+offset_left = 896.0
+offset_top = 440.0
+offset_right = 1112.0
+offset_bottom = 648.0
+texture = ExtResource("2_r3g3c")
+
 [node name="jax" type="TextureRect" parent="." unique_id=991524698]
 texture_filter = 1
 layout_mode = 0
-offset_left = 16.0
-offset_right = 376.0
-offset_bottom = 240.0
+offset_left = 80.0
+offset_top = 504.0
+offset_right = 224.0
+offset_bottom = 616.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("2_natt5")
 script = ExtResource("3_r3g3c")
 
 [node name="buttons" type="VBoxContainer" parent="." unique_id=736807283]
 layout_mode = 0
-offset_left = 616.0
-offset_top = 96.0
-offset_right = 1088.0
-offset_bottom = 528.0
+offset_left = 352.0
+offset_top = 368.0
+offset_right = 824.0
+offset_bottom = 600.0
 theme_override_constants/separation = 14
 
-[node name="play" type="Button" parent="buttons" unique_id=33457581]
+[node name="playbutton" type="Button" parent="buttons" unique_id=33457581]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_s5g8n")
 theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_s5g8n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_85riq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dfy5j")
 text = "Play"
+script = ExtResource("6_7yvfd")
 
-[node name="shop" type="Button" parent="buttons" unique_id=1516505814]
+[node name="shopbutton" type="Button" parent="buttons" unique_id=1516505814]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_s5g8n")
 theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_s5g8n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_85riq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dfy5j")
 text = "Shop"
+script = ExtResource("7_dfy5j")
 
-[node name="settings" type="Button" parent="buttons" unique_id=128525807]
+[node name="settingsbutton" type="Button" parent="buttons" unique_id=128525807]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_s5g8n")
 theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_s5g8n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_85riq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dfy5j")
 text = "Settings"
+script = ExtResource("8_85riq")
 
-[node name="quit" type="Button" parent="buttons" unique_id=1193619091]
+[node name="quitbutton" type="Button" parent="buttons" unique_id=1193619091]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_s5g8n")
 theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_s5g8n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_85riq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dfy5j")
 text = "Quit"
+script = ExtResource("9_wf3n4")
+
+[node name="fadeout" parent="." unique_id=1746565657 instance=ExtResource("10_h73c4")]
+visible = true
+
+[connection signal="mouse_entered" from="jax" to="jax" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="jax" to="jax" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="buttons/playbutton" to="buttons/playbutton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="buttons/playbutton" to="buttons/playbutton" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="buttons/shopbutton" to="buttons/shopbutton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="buttons/shopbutton" to="buttons/shopbutton" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="buttons/settingsbutton" to="buttons/settingsbutton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="buttons/settingsbutton" to="buttons/settingsbutton" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="buttons/quitbutton" to="buttons/quitbutton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="buttons/quitbutton" to="buttons/quitbutton" method="_on_mouse_exited"]

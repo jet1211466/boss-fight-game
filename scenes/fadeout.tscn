@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bprhkgxx7t2yp"]
+
+[ext_resource type="Script" uid="uid://clxly45gm1gi5" path="res://scripts/fadeoutcolor.gd" id="1_tphlm"]
+
+[node name="fadeout" type="CanvasLayer" unique_id=1746565657]
+visible = false
+
+[node name="fadeoutcolor" type="ColorRect" parent="." unique_id=1658685045]
+offset_right = 1152.0
+offset_bottom = 656.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("1_tphlm")
