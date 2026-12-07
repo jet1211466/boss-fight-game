@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://xg4uqb6sj170"]
+
+[ext_resource type="PackedScene" uid="uid://bu5qf7barbqx8" path="res://scenes/background.tscn" id="1_5mbse"]
+[ext_resource type="Texture2D" uid="uid://duo5r2a1nqb04" path="res://sprites/maxwelljaxwellidk.png" id="2_natt5"]
+[ext_resource type="Script" uid="uid://duu2447t42o5w" path="res://scripts/jax.gd" id="3_r3g3c"]
+
+[node name="mainmenu" type="Control" unique_id=1636977253]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="background" parent="." unique_id=610201537 instance=ExtResource("1_5mbse")]
+
+[node name="jax" type="TextureRect" parent="." unique_id=991524698]
+texture_filter = 1
+layout_mode = 0
+offset_left = 16.0
+offset_right = 376.0
+offset_bottom = 240.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("2_natt5")
+script = ExtResource("3_r3g3c")
+
+[node name="buttons" type="VBoxContainer" parent="." unique_id=736807283]
+layout_mode = 0
+offset_left = 616.0
+offset_top = 96.0
+offset_right = 1088.0
+offset_bottom = 528.0
+theme_override_constants/separation = 14
+
+[node name="play" type="Button" parent="buttons" unique_id=33457581]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Play"
+
+[node name="shop" type="Button" parent="buttons" unique_id=1516505814]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Shop"
+
+[node name="settings" type="Button" parent="buttons" unique_id=128525807]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Settings"
+
+[node name="quit" type="Button" parent="buttons" unique_id=1193619091]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Quit"

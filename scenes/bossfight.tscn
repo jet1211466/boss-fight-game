@@ -29,7 +29,6 @@ visible = false
 [node name="fadein" type="CanvasLayer" parent="." unique_id=996180307]
 process_mode = 3
 layer = 2
-visible = false
 
 [node name="fadeincolor" type="ColorRect" parent="fadein" unique_id=1225559841]
 process_mode = 3

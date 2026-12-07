@@ -428,7 +428,6 @@ text = "BUY"
 script = ExtResource("19_aa4hd")
 
 [node name="fadeout" type="CanvasLayer" parent="." unique_id=729289069]
-visible = false
 
 [node name="fadeoutcolor" type="ColorRect" parent="fadeout" unique_id=2025531588]
 offset_right = 1152.0
