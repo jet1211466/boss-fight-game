@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://cf1ikw7rtdeh6" path="res://scripts/settingsbutton.gd" id="8_85riq"]
 [ext_resource type="Script" uid="uid://cr3pai1vcmsj0" path="res://scripts/quitbutton.gd" id="9_wf3n4"]
 [ext_resource type="PackedScene" uid="uid://bprhkgxx7t2yp" path="res://scenes/fadeout.tscn" id="10_h73c4"]
+[ext_resource type="PackedScene" uid="uid://s4oqm4sann2f" path="res://scenes/fadein.tscn" id="10_uui5l"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7yvfd"]
 bg_color = Color(0.4392157, 0.63529414, 0.69803923, 0.63529414)
@@ -133,15 +134,18 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_dfy5j")
 text = "Quit"
 script = ExtResource("9_wf3n4")
 
+[node name="fadein" parent="." unique_id=243522536 instance=ExtResource("10_uui5l")]
+
 [node name="fadeout" parent="." unique_id=1746565657 instance=ExtResource("10_h73c4")]
-visible = true
 
 [connection signal="mouse_entered" from="jax" to="jax" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="jax" to="jax" method="_on_mouse_exited"]
 [connection signal="mouse_entered" from="buttons/playbutton" to="buttons/playbutton" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="buttons/playbutton" to="buttons/playbutton" method="_on_mouse_exited"]
+[connection signal="pressed" from="buttons/playbutton" to="buttons/playbutton" method="_on_pressed"]
 [connection signal="mouse_entered" from="buttons/shopbutton" to="buttons/shopbutton" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="buttons/shopbutton" to="buttons/shopbutton" method="_on_mouse_exited"]
+[connection signal="pressed" from="buttons/shopbutton" to="buttons/shopbutton" method="_on_pressed"]
 [connection signal="mouse_entered" from="buttons/settingsbutton" to="buttons/settingsbutton" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="buttons/settingsbutton" to="buttons/settingsbutton" method="_on_mouse_exited"]
 [connection signal="mouse_entered" from="buttons/quitbutton" to="buttons/quitbutton" method="_on_mouse_entered"]

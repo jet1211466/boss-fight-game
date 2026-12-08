@@ -46,6 +46,10 @@ corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xfvoa"]
 bg_color = Color(0.41602653, 0.5562873, 0.43901154, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gobkm"]
 bg_color = Color(0.38044143, 0.3804412, 0.38044122, 0.7529412)
@@ -207,6 +211,7 @@ text = "BOUGHT"
 script = ExtResource("2_1l46r")
 
 [node name="strawberrycookie" type="Control" parent="itemPreviewManager" unique_id=1580908224]
+visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -233,9 +238,9 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_24it5")
 
 [node name="info" type="VBoxContainer" parent="itemPreviewManager/strawberrycookie" unique_id=1596761782]
 layout_mode = 0
-offset_left = 704.0
+offset_left = 701.0
 offset_top = 344.0
-offset_right = 1027.0
+offset_right = 1024.0
 offset_bottom = 522.0
 theme_override_constants/separation = 30
 
@@ -248,6 +253,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("2_ru2r1")
 theme_override_font_sizes/font_size = 23
 text = "Strawberry Cookie Shotgun"
+horizontal_alignment = 1
 
 [node name="illustrationDescription" type="Label" parent="itemPreviewManager/strawberrycookie/info/text" unique_id=716538843]
 layout_mode = 2
@@ -450,7 +456,6 @@ text = "BUY"
 script = ExtResource("19_aa4hd")
 
 [node name="fadeout" parent="." unique_id=1746565657 instance=ExtResource("22_ru2r1")]
-visible = true
 
 [connection signal="pressed" from="itemSelecterManager/guns/chocoChipButton" to="itemSelecterManager/guns/chocoChipButton" method="_on_pressed"]
 [connection signal="pressed" from="itemSelecterManager/guns/strawberryButton" to="itemSelecterManager/guns/strawberryButton" method="_on_pressed"]
