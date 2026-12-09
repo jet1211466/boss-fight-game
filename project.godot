@@ -17,6 +17,8 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+Itemssetter="*uid://crotgcsrferw2"
+Gold="*uid://duywe41na37ml"
 Music="*uid://dvv1g246lcslc"
 
 [display]

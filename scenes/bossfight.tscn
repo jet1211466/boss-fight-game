@@ -4,10 +4,22 @@
 [ext_resource type="PackedScene" uid="uid://bl1j6p8m5t3c5" path="res://scenes/player.tscn" id="1_xmt2e"]
 [ext_resource type="PackedScene" uid="uid://dunhe0h6ogubs" path="res://scenes/boss.tscn" id="3_mueyb"]
 [ext_resource type="PackedScene" uid="uid://rxbmywndd4id" path="res://scenes/boss_health_bar.tscn" id="5_3o5e3"]
+[ext_resource type="Texture2D" uid="uid://csd25qlbt7hyj" path="res://sprites/apple .png" id="6_shs12"]
 [ext_resource type="PackedScene" uid="uid://c4cobjl8xdq0l" path="res://scenes/player_health_bar.tscn" id="6_wbf06"]
 [ext_resource type="PackedScene" uid="uid://s4oqm4sann2f" path="res://scenes/fadein.tscn" id="7_3o5e3"]
+[ext_resource type="Texture2D" uid="uid://dmkkvqmf8wsum" path="res://sprites/burrito.png" id="7_8rjar"]
+[ext_resource type="FontFile" uid="uid://cvp6f3tl7i1jt" path="res://fonts/HappyMonkey-Regular.ttf" id="7_eaivc"]
 [ext_resource type="PackedScene" uid="uid://b6wqxkcb0t5yp" path="res://scenes/pause_background.tscn" id="7_wbf06"]
+[ext_resource type="Script" uid="uid://dh6x5g15dn3tb" path="res://scripts/apple_amount.gd" id="8_eaivc"]
 [ext_resource type="PackedScene" uid="uid://bprhkgxx7t2yp" path="res://scenes/fadeout.tscn" id="8_wbf06"]
+[ext_resource type="Script" uid="uid://bbpi0nfl6fgij" path="res://scripts/burrito_amount.gd" id="10_l2mwo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xcuk0"]
+bg_color = Color(0.4284708, 0.6077919, 0.69621956, 0.59607846)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [node name="bossfight" type="Node2D" unique_id=463273865]
 
@@ -24,10 +36,76 @@ position = Vector2(576, 184)
 
 [node name="playerHealthBar" parent="." unique_id=18112612 instance=ExtResource("6_wbf06")]
 
+[node name="itemsManager" type="Control" parent="." unique_id=1043214406]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 24.0
+offset_top = 560.0
+offset_right = 64.0
+offset_bottom = 600.0
+
+[node name="PanelContainer" type="PanelContainer" parent="itemsManager" unique_id=386748245]
+layout_mode = 0
+offset_right = 232.0
+offset_bottom = 72.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_xcuk0")
+
+[node name="slot1" type="Control" parent="itemsManager" unique_id=421711480]
+anchors_preset = 0
+offset_left = 24.0
+offset_top = 8.0
+offset_right = 128.0
+offset_bottom = 64.0
+
+[node name="appleSprite" type="TextureRect" parent="itemsManager/slot1" unique_id=310739493]
+texture_filter = 1
+layout_mode = 0
+offset_right = 56.0
+offset_bottom = 56.0
+texture = ExtResource("6_shs12")
+expand_mode = 2
+
+[node name="appleAmount" type="Label" parent="itemsManager/slot1" unique_id=112819250]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 24.0
+offset_right = 96.0
+offset_bottom = 49.0
+theme_override_fonts/font = ExtResource("7_eaivc")
+theme_override_font_sizes/font_size = 20
+text = "x0"
+script = ExtResource("8_eaivc")
+
+[node name="slot2" type="Control" parent="itemsManager" unique_id=2092836506]
+anchors_preset = 0
+offset_left = 120.0
+offset_top = 8.0
+offset_right = 224.0
+offset_bottom = 64.0
+
+[node name="burritoSprite" type="TextureRect" parent="itemsManager/slot2" unique_id=744913465]
+texture_filter = 1
+layout_mode = 0
+offset_right = 56.0
+offset_bottom = 56.0
+texture = ExtResource("7_8rjar")
+expand_mode = 2
+
+[node name="burritoAmount" type="Label" parent="itemsManager/slot2" unique_id=1278670667]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 24.0
+offset_right = 96.0
+offset_bottom = 49.0
+theme_override_fonts/font = ExtResource("7_eaivc")
+theme_override_font_sizes/font_size = 20
+text = "x0"
+script = ExtResource("10_l2mwo")
+
 [node name="pauseBackground" parent="." unique_id=880254894 instance=ExtResource("7_wbf06")]
 visible = false
 
 [node name="fadein" parent="." unique_id=243522536 instance=ExtResource("7_3o5e3")]
+visible = false
 
 [node name="fadeout" parent="." unique_id=1746565657 instance=ExtResource("8_wbf06")]
-visible = true

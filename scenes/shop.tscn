@@ -30,6 +30,15 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dhrlh"]
+bg_color = Color(0.42745098, 0.6156863, 0.7058824, 0.5411765)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lxs01"]
+bg_color = Color(0.33241165, 0.50558364, 0.5877343, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ru2r1"]
+bg_color = Color(0.42745098, 0.6156863, 0.7058824, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_24it5"]
 bg_color = Color(0.39215687, 0.54509807, 0.6156863, 0.52156866)
 corner_radius_top_left = 10
@@ -103,18 +112,27 @@ horizontal_alignment = 1
 [node name="chocoChipButton" type="Button" parent="itemSelecterManager/guns" unique_id=539543161]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_ru2r1")
+theme_override_styles/normal = SubResource("StyleBoxFlat_dhrlh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_lxs01")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ru2r1")
 text = "Choco Chip Cookie Pistol"
 script = ExtResource("2_y6sft")
 
 [node name="strawberryButton" type="Button" parent="itemSelecterManager/guns" unique_id=935632299]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_ru2r1")
+theme_override_styles/normal = SubResource("StyleBoxFlat_dhrlh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_lxs01")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ru2r1")
 text = "Strawberry Cookie Shotgun"
 script = ExtResource("3_heatd")
 
 [node name="vanillaButton" type="Button" parent="itemSelecterManager/guns" unique_id=796683453]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_ru2r1")
+theme_override_styles/normal = SubResource("StyleBoxFlat_dhrlh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_lxs01")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ru2r1")
 text = "Vanilla Cookie Minigun"
 script = ExtResource("4_24it5")
 
@@ -134,12 +152,18 @@ horizontal_alignment = 1
 [node name="appleButton" type="Button" parent="itemSelecterManager/items" unique_id=248462908]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_ru2r1")
+theme_override_styles/normal = SubResource("StyleBoxFlat_dhrlh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_lxs01")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ru2r1")
 text = "Apple"
 script = ExtResource("5_5u241")
 
 [node name="burritoButton" type="Button" parent="itemSelecterManager/items" unique_id=1298302528]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_ru2r1")
+theme_override_styles/normal = SubResource("StyleBoxFlat_dhrlh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_lxs01")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ru2r1")
 text = "Burrito"
 script = ExtResource("6_68utx")
 
@@ -267,7 +291,7 @@ theme_override_fonts/font = ExtResource("2_ru2r1")
 theme_override_font_sizes/font_size = 45
 theme_override_styles/normal = SubResource("StyleBoxFlat_lx5au")
 theme_override_styles/hover = SubResource("StyleBoxFlat_xfvoa")
-text = "BUY"
+text = "BUY - 50g"
 script = ExtResource("6_ajxib")
 
 [node name="vanillacookie" type="Control" parent="itemPreviewManager" unique_id=870365904]
@@ -327,7 +351,7 @@ theme_override_fonts/font = ExtResource("2_ru2r1")
 theme_override_font_sizes/font_size = 45
 theme_override_styles/normal = SubResource("StyleBoxFlat_lx5au")
 theme_override_styles/hover = SubResource("StyleBoxFlat_xfvoa")
-text = "BUY"
+text = "BUY - 100g"
 script = ExtResource("11_44xle")
 
 [node name="apple" type="Control" parent="itemPreviewManager" unique_id=945364530]
@@ -389,7 +413,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_lx5au")
 theme_override_styles/hover = SubResource("StyleBoxFlat_xfvoa")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_gobkm")
 theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_7mqwv")
-text = "BUY"
+text = "BUY - 20g"
 script = ExtResource("11_j14q8")
 
 [node name="burrito" type="Control" parent="itemPreviewManager" unique_id=1790859184]
@@ -452,7 +476,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_lx5au")
 theme_override_styles/hover = SubResource("StyleBoxFlat_xfvoa")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_gobkm")
 theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_7mqwv")
-text = "BUY"
+text = "BUY - 20g"
 script = ExtResource("19_aa4hd")
 
 [node name="fadeout" parent="." unique_id=1746565657 instance=ExtResource("22_ru2r1")]
@@ -469,3 +493,4 @@ script = ExtResource("19_aa4hd")
 [connection signal="mouse_entered" from="itemPreviewManager/apple/info/buyapple" to="itemPreviewManager/apple/info/buyapple" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="itemPreviewManager/apple/info/buyapple" to="itemPreviewManager/apple/info/buyapple" method="_on_mouse_exited"]
 [connection signal="mouse_entered" from="itemPreviewManager/burrito/info/buyburrito" to="itemPreviewManager/burrito/info/buyburrito" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="itemPreviewManager/burrito/info/buyburrito" to="itemPreviewManager/burrito/info/buyburrito" method="_on_mouse_exited"]

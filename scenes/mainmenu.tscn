@@ -148,5 +148,7 @@ script = ExtResource("9_wf3n4")
 [connection signal="pressed" from="buttons/shopbutton" to="buttons/shopbutton" method="_on_pressed"]
 [connection signal="mouse_entered" from="buttons/settingsbutton" to="buttons/settingsbutton" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="buttons/settingsbutton" to="buttons/settingsbutton" method="_on_mouse_exited"]
+[connection signal="pressed" from="buttons/settingsbutton" to="buttons/quitbutton" method="_on_settingsbutton_pressed"]
 [connection signal="mouse_entered" from="buttons/quitbutton" to="buttons/quitbutton" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="buttons/quitbutton" to="buttons/quitbutton" method="_on_mouse_exited"]
+[connection signal="pressed" from="buttons/quitbutton" to="buttons/quitbutton" method="_on_pressed"]
