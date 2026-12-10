@@ -106,6 +106,6 @@ script = ExtResource("10_l2mwo")
 visible = false
 
 [node name="fadein" parent="." unique_id=243522536 instance=ExtResource("7_3o5e3")]
-visible = false
 
 [node name="fadeout" parent="." unique_id=1746565657 instance=ExtResource("8_wbf06")]
+visible = true

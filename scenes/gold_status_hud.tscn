@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://ei57d5nutlb1"]
+
+[ext_resource type="Texture2D" uid="uid://biqoc31rcp61c" path="res://sprites/gold.png" id="1_0vvva"]
+[ext_resource type="FontFile" uid="uid://cvp6f3tl7i1jt" path="res://fonts/HappyMonkey-Regular.ttf" id="2_y103l"]
+[ext_resource type="Script" uid="uid://keroq3de8j4m" path="res://scripts/gold_amount_label.gd" id="3_2nyea"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4hago"]
+bg_color = Color(0.5176471, 0.60784316, 0.7254902, 0.8156863)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="goldStatusHUD" type="PanelContainer" unique_id=449922289]
+offset_left = 8.0
+offset_top = 576.0
+offset_right = 168.0
+offset_bottom = 640.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_4hago")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=60049550]
+layout_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="goldSprite" type="TextureRect" parent="HBoxContainer" unique_id=1910327742]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("1_0vvva")
+metadata/_edit_lock_ = true
+
+[node name="goldAmountLabel" type="Label" parent="HBoxContainer" unique_id=98052731]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_y103l")
+text = ": amount"
+script = ExtResource("3_2nyea")

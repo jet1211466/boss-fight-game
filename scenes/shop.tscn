@@ -3,12 +3,14 @@
 [ext_resource type="PackedScene" uid="uid://bu5qf7barbqx8" path="res://scenes/background.tscn" id="1_032fp"]
 [ext_resource type="Texture2D" uid="uid://uj3g5jrtuppn" path="res://sprites/chocolatecookie.png" id="1_lx5au"]
 [ext_resource type="Script" uid="uid://behua2y61pttj" path="res://scripts/buy.gd" id="2_1l46r"]
+[ext_resource type="Texture2D" uid="uid://ewac7infiv12" path="res://sprites/backsprite.png" id="2_6nbx6"]
 [ext_resource type="FontFile" uid="uid://cvp6f3tl7i1jt" path="res://fonts/HappyMonkey-Regular.ttf" id="2_ru2r1"]
 [ext_resource type="Texture2D" uid="uid://emsnw0mnns64" path="res://sprites/strawberrycookie.png" id="2_xfvoa"]
 [ext_resource type="Script" uid="uid://5q07g574q5pv" path="res://scripts/choco_chip_button.gd" id="2_y6sft"]
 [ext_resource type="Script" uid="uid://c6n7ssuvr1fcn" path="res://scripts/chococookie.gd" id="3_8r1wq"]
 [ext_resource type="Script" uid="uid://cdj2m7q776v8f" path="res://scripts/strawberry_button.gd" id="3_heatd"]
 [ext_resource type="Script" uid="uid://dfg8dusv4h7f7" path="res://scripts/item_preview_manager.gd" id="3_m4ofw"]
+[ext_resource type="Script" uid="uid://dm0wjkn54o7b5" path="res://scripts/exit_shop_button.gd" id="3_mihhf"]
 [ext_resource type="Script" uid="uid://b1h53dj61mkym" path="res://scripts/vanilla_button.gd" id="4_24it5"]
 [ext_resource type="Script" uid="uid://bldsvcug6syrj" path="res://scripts/apple_button.gd" id="5_5u241"]
 [ext_resource type="Script" uid="uid://imw0fhcvxfcg" path="res://scripts/burrito_button.gd" id="6_68utx"]
@@ -21,7 +23,9 @@
 [ext_resource type="Texture2D" uid="uid://dmkkvqmf8wsum" path="res://sprites/burrito.png" id="17_pqync"]
 [ext_resource type="Script" uid="uid://dad120e7l0tiu" path="res://scripts/burrito_sprite.gd" id="18_yuijs"]
 [ext_resource type="Script" uid="uid://digr5mlu8vxcd" path="res://scripts/buyburrito.gd" id="19_aa4hd"]
+[ext_resource type="PackedScene" uid="uid://ei57d5nutlb1" path="res://scenes/gold_status_hud.tscn" id="22_lxs01"]
 [ext_resource type="PackedScene" uid="uid://bprhkgxx7t2yp" path="res://scenes/fadeout.tscn" id="22_ru2r1"]
+[ext_resource type="PackedScene" uid="uid://s4oqm4sann2f" path="res://scenes/fadein.tscn" id="26_5lclc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j14q8"]
 bg_color = Color(0.39215687, 0.54509807, 0.6156863, 0.52156866)
@@ -86,8 +90,10 @@ grow_vertical = 2
 [node name="itemSelecterManager" type="Control" parent="." unique_id=1817463495]
 anchors_preset = 0
 offset_left = 16.0
+offset_top = 16.0
 offset_right = 56.0
-offset_bottom = 40.0
+offset_bottom = 56.0
+metadata/_edit_lock_ = true
 
 [node name="itemsbackground" type="Panel" parent="itemSelecterManager" unique_id=1078472265]
 layout_mode = 0
@@ -172,6 +178,7 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("3_m4ofw")
+metadata/_edit_lock_ = true
 
 [node name="chococookie" type="Control" parent="itemPreviewManager" unique_id=1681118824]
 visible = false
@@ -479,7 +486,29 @@ theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_7mqwv")
 text = "BUY - 20g"
 script = ExtResource("19_aa4hd")
 
+[node name="goldStatusHUD" parent="." unique_id=449922289 instance=ExtResource("22_lxs01")]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 568.0
+offset_right = 184.0
+offset_bottom = 632.0
+
+[node name="exitShopButton" type="TextureButton" parent="." unique_id=958672400]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 48.0
+offset_bottom = 48.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("2_6nbx6")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("3_mihhf")
+
 [node name="fadeout" parent="." unique_id=1746565657 instance=ExtResource("22_ru2r1")]
+visible = true
+
+[node name="fadein" parent="." unique_id=243522536 instance=ExtResource("26_5lclc")]
 
 [connection signal="pressed" from="itemSelecterManager/guns/chocoChipButton" to="itemSelecterManager/guns/chocoChipButton" method="_on_pressed"]
 [connection signal="pressed" from="itemSelecterManager/guns/strawberryButton" to="itemSelecterManager/guns/strawberryButton" method="_on_pressed"]
@@ -494,3 +523,6 @@ script = ExtResource("19_aa4hd")
 [connection signal="mouse_exited" from="itemPreviewManager/apple/info/buyapple" to="itemPreviewManager/apple/info/buyapple" method="_on_mouse_exited"]
 [connection signal="mouse_entered" from="itemPreviewManager/burrito/info/buyburrito" to="itemPreviewManager/burrito/info/buyburrito" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="itemPreviewManager/burrito/info/buyburrito" to="itemPreviewManager/burrito/info/buyburrito" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="exitShopButton" to="exitShopButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="exitShopButton" to="exitShopButton" method="_on_mouse_exited"]
+[connection signal="pressed" from="exitShopButton" to="exitShopButton" method="_on_pressed"]
