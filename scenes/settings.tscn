@@ -2,6 +2,17 @@
 
 [ext_resource type="PackedScene" uid="uid://bu5qf7barbqx8" path="res://scenes/background.tscn" id="1_5p8wc"]
 [ext_resource type="FontFile" uid="uid://cvp6f3tl7i1jt" path="res://fonts/HappyMonkey-Regular.ttf" id="2_r6d6q"]
+[ext_resource type="Texture2D" uid="uid://cov0ow7nsrphm" path="res://sprites/left.png" id="3_6wm04"]
+[ext_resource type="Script" uid="uid://qra8xh4puyfi" path="res://scripts/left_button.gd" id="4_es4n0"]
+[ext_resource type="Texture2D" uid="uid://dpu4qt1othmse" path="res://sprites/right.png" id="4_f4mfi"]
+[ext_resource type="Script" uid="uid://br2mgpfhq6snc" path="res://scripts/right_button.gd" id="6_gis3k"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r6d6q"]
+bg_color = Color(0.45882353, 0.68235296, 0.8039216, 0.47843137)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [node name="settings" type="Control" unique_id=1243415605]
 layout_mode = 3
@@ -14,29 +25,136 @@ grow_vertical = 2
 [node name="background" parent="." unique_id=610201537 instance=ExtResource("1_5p8wc")]
 scroll_offset = Vector2(0, 56)
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1404209981]
+[node name="musicVolume" type="Control" parent="." unique_id=1567611872]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_lock_ = true
+
+[node name="PanelContainer" type="PanelContainer" parent="musicVolume" unique_id=1404209981]
+layout_mode = 0
+offset_left = 432.0
+offset_top = 24.0
+offset_right = 744.0
+offset_bottom = 104.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_r6d6q")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="musicVolume" unique_id=1641540074]
 layout_mode = 0
 offset_left = 440.0
 offset_top = 16.0
-offset_right = 728.0
-offset_bottom = 132.0
-
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1641540074]
-layout_mode = 0
-offset_right = 384.0
-offset_bottom = 71.0
+offset_right = 736.0
+offset_bottom = 112.0
 theme_override_constants/separation = 50
 
-[node name="musicVolumeTitle" type="Label" parent="HBoxContainer" unique_id=686916501]
+[node name="musicVolumeTitle" type="Label" parent="musicVolume/HBoxContainer" unique_id=686916501]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_r6d6q")
 theme_override_font_sizes/font_size = 24
-text = "Music Volume
+text = "
+Music Volume
 "
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSlider" type="HSlider" parent="HBoxContainer" unique_id=1452802683]
+[node name="HSlider" type="HSlider" parent="musicVolume/HBoxContainer" unique_id=1452802683]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
+
+[node name="sfxVolume" type="Control" parent="." unique_id=1440319246]
+anchors_preset = 0
+offset_top = 96.0
+offset_right = 40.0
+offset_bottom = 136.0
+
+[node name="PanelContainer" type="PanelContainer" parent="sfxVolume" unique_id=1333983667]
+layout_mode = 0
+offset_left = 376.0
+offset_top = 56.0
+offset_right = 784.0
+offset_bottom = 136.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_r6d6q")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="sfxVolume" unique_id=1611036463]
+layout_mode = 0
+offset_left = 384.0
+offset_top = 48.0
+offset_right = 768.0
+offset_bottom = 144.0
+theme_override_constants/separation = 50
+metadata/_edit_lock_ = true
+
+[node name="sfxVolumeTitle" type="Label" parent="sfxVolume/HBoxContainer" unique_id=138991784]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_r6d6q")
+theme_override_font_sizes/font_size = 24
+text = "
+Sound Effect Volume
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="sfxVolume/HBoxContainer" unique_id=736239658]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="windowMode" type="Control" parent="." unique_id=619966412]
+anchors_preset = 0
+offset_left = -26.0
+offset_top = 223.0
+offset_right = 14.0
+offset_bottom = 263.0
+
+[node name="PanelContainer" type="PanelContainer" parent="windowMode" unique_id=124656802]
+layout_mode = 0
+offset_left = 376.0
+offset_top = 56.0
+offset_right = 832.0
+offset_bottom = 136.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_r6d6q")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="windowMode" unique_id=167196719]
+layout_mode = 0
+offset_left = 384.0
+offset_top = 48.0
+offset_right = 768.0
+offset_bottom = 144.0
+theme_override_constants/separation = 20
+metadata/_edit_lock_ = true
+
+[node name="windowModeTitle" type="Label" parent="windowMode/HBoxContainer" unique_id=718821778]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_r6d6q")
+theme_override_font_sizes/font_size = 24
+text = "
+Window Mode
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="leftButton" type="TextureButton" parent="windowMode/HBoxContainer" unique_id=1835138082]
+texture_filter = 1
+layout_mode = 2
+texture_normal = ExtResource("3_6wm04")
+stretch_mode = 5
+script = ExtResource("4_es4n0")
+
+[node name="windowModeLabel" type="Label" parent="windowMode/HBoxContainer" unique_id=167337524]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_r6d6q")
+theme_override_font_sizes/font_size = 28
+text = "Full Screen"
+
+[node name="rightButton" type="TextureButton" parent="windowMode/HBoxContainer" unique_id=328371420]
+texture_filter = 1
+layout_mode = 2
+texture_normal = ExtResource("4_f4mfi")
+stretch_mode = 5
+script = ExtResource("6_gis3k")
+
+[connection signal="mouse_entered" from="windowMode/HBoxContainer/leftButton" to="windowMode/HBoxContainer/leftButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="windowMode/HBoxContainer/leftButton" to="windowMode/HBoxContainer/leftButton" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="windowMode/HBoxContainer/rightButton" to="windowMode/HBoxContainer/rightButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="windowMode/HBoxContainer/rightButton" to="windowMode/HBoxContainer/rightButton" method="_on_mouse_exited"]
