@@ -6,6 +6,7 @@
 [ext_resource type="FontFile" uid="uid://cvp6f3tl7i1jt" path="res://fonts/HappyMonkey-Regular.ttf" id="2_s5g8n"]
 [ext_resource type="Script" uid="uid://duu2447t42o5w" path="res://scripts/jax.gd" id="3_r3g3c"]
 [ext_resource type="Script" uid="uid://bk5pm553odu3u" path="res://scripts/play.gd" id="6_7yvfd"]
+[ext_resource type="Texture2D" uid="uid://cudgj6w260fp6" path="res://sprites/baddiscord.png" id="6_gjjcl"]
 [ext_resource type="Script" uid="uid://m7ua4cwram2c" path="res://scripts/shopbutton.gd" id="7_dfy5j"]
 [ext_resource type="Script" uid="uid://cf1ikw7rtdeh6" path="res://scripts/settingsbutton.gd" id="8_85riq"]
 [ext_resource type="Script" uid="uid://cr3pai1vcmsj0" path="res://scripts/quitbutton.gd" id="9_wf3n4"]
@@ -62,20 +63,31 @@ text = "[shake rate=20.0 level=5 connected=1]cat boss fight game![/shake]"
 texture_filter = 1
 layout_mode = 0
 offset_left = 896.0
-offset_top = 440.0
+offset_top = 424.0
 offset_right = 1112.0
-offset_bottom = 648.0
+offset_bottom = 632.0
 texture = ExtResource("2_r3g3c")
 
-[node name="jax" type="TextureRect" parent="." unique_id=991524698]
+[node name="discord" type="TextureRect" parent="." unique_id=760192004]
+top_level = true
+texture_filter = 1
+layout_mode = 0
+offset_left = 1104.0
+offset_top = 600.0
+offset_right = 1144.0
+offset_bottom = 640.0
+texture = ExtResource("6_gjjcl")
+
+[node name="jax" type="TextureButton" parent="." unique_id=1285266557]
 texture_filter = 1
 layout_mode = 0
 offset_left = 936.0
-offset_top = 504.0
+offset_top = 488.0
 offset_right = 1080.0
-offset_bottom = 616.0
+offset_bottom = 600.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
-texture = ExtResource("2_natt5")
+texture_normal = ExtResource("2_natt5")
+stretch_mode = 0
 script = ExtResource("3_r3g3c")
 
 [node name="buttons" type="VBoxContainer" parent="." unique_id=736807283]
@@ -140,6 +152,7 @@ visible = true
 
 [connection signal="mouse_entered" from="jax" to="jax" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="jax" to="jax" method="_on_mouse_exited"]
+[connection signal="pressed" from="jax" to="jax" method="_on_pressed"]
 [connection signal="mouse_entered" from="buttons/playbutton" to="buttons/playbutton" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="buttons/playbutton" to="buttons/playbutton" method="_on_mouse_exited"]
 [connection signal="pressed" from="buttons/playbutton" to="buttons/playbutton" method="_on_pressed"]
@@ -148,6 +161,7 @@ visible = true
 [connection signal="pressed" from="buttons/shopbutton" to="buttons/shopbutton" method="_on_pressed"]
 [connection signal="mouse_entered" from="buttons/settingsbutton" to="buttons/settingsbutton" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="buttons/settingsbutton" to="buttons/settingsbutton" method="_on_mouse_exited"]
+[connection signal="pressed" from="buttons/settingsbutton" to="buttons/settingsbutton" method="_on_pressed"]
 [connection signal="pressed" from="buttons/settingsbutton" to="buttons/quitbutton" method="_on_settingsbutton_pressed"]
 [connection signal="mouse_entered" from="buttons/quitbutton" to="buttons/quitbutton" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="buttons/quitbutton" to="buttons/quitbutton" method="_on_mouse_exited"]

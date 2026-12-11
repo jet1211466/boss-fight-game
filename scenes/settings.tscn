@@ -3,9 +3,14 @@
 [ext_resource type="PackedScene" uid="uid://bu5qf7barbqx8" path="res://scenes/background.tscn" id="1_5p8wc"]
 [ext_resource type="FontFile" uid="uid://cvp6f3tl7i1jt" path="res://fonts/HappyMonkey-Regular.ttf" id="2_r6d6q"]
 [ext_resource type="Texture2D" uid="uid://cov0ow7nsrphm" path="res://sprites/left.png" id="3_6wm04"]
+[ext_resource type="Script" uid="uid://sa2ootghweqn" path="res://scripts/music_volume_slider.gd" id="3_83j8s"]
 [ext_resource type="Script" uid="uid://qra8xh4puyfi" path="res://scripts/left_button.gd" id="4_es4n0"]
 [ext_resource type="Texture2D" uid="uid://dpu4qt1othmse" path="res://sprites/right.png" id="4_f4mfi"]
+[ext_resource type="Script" uid="uid://dw222ijk1avjc" path="res://scripts/sfx_volume_slider.gd" id="4_gjs24"]
 [ext_resource type="Script" uid="uid://br2mgpfhq6snc" path="res://scripts/right_button.gd" id="6_gis3k"]
+[ext_resource type="PackedScene" uid="uid://plbunskrpick" path="res://scenes/exit_button.tscn" id="9_am25x"]
+[ext_resource type="PackedScene" uid="uid://s4oqm4sann2f" path="res://scenes/fadein.tscn" id="10_uhhto"]
+[ext_resource type="PackedScene" uid="uid://bprhkgxx7t2yp" path="res://scenes/fadeout.tscn" id="11_1g033"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r6d6q"]
 bg_color = Color(0.45882353, 0.68235296, 0.8039216, 0.47843137)
@@ -57,10 +62,14 @@ Music Volume
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSlider" type="HSlider" parent="musicVolume/HBoxContainer" unique_id=1452802683]
+[node name="musicVolumeSlider" type="HSlider" parent="musicVolume/HBoxContainer" unique_id=1452802683]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
+min_value = -80.0
+max_value = -5.0
+value = -10.0
+script = ExtResource("3_83j8s")
 
 [node name="sfxVolume" type="Control" parent="." unique_id=1440319246]
 anchors_preset = 0
@@ -95,10 +104,13 @@ Sound Effect Volume
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSlider" type="HSlider" parent="sfxVolume/HBoxContainer" unique_id=736239658]
+[node name="sfxVolumeSlider" type="HSlider" parent="sfxVolume/HBoxContainer" unique_id=736239658]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
+min_value = -80.0
+max_value = 0.0
+script = ExtResource("4_gjs24")
 
 [node name="windowMode" type="Control" parent="." unique_id=619966412]
 anchors_preset = 0
@@ -153,6 +165,18 @@ layout_mode = 2
 texture_normal = ExtResource("4_f4mfi")
 stretch_mode = 5
 script = ExtResource("6_gis3k")
+
+[node name="exitButton" parent="." unique_id=379264325 instance=ExtResource("9_am25x")]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 56.0
+offset_bottom = 56.0
+
+[node name="fadein" parent="." unique_id=243522536 instance=ExtResource("10_uhhto")]
+
+[node name="fadeout" parent="." unique_id=1746565657 instance=ExtResource("11_1g033")]
+visible = true
 
 [connection signal="mouse_entered" from="windowMode/HBoxContainer/leftButton" to="windowMode/HBoxContainer/leftButton" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="windowMode/HBoxContainer/leftButton" to="windowMode/HBoxContainer/leftButton" method="_on_mouse_exited"]
