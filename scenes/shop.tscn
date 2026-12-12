@@ -494,6 +494,10 @@ offset_bottom = 632.0
 
 [node name="exitButton" parent="." unique_id=379264325 instance=ExtResource("23_mihhf")]
 layout_mode = 0
+offset_left = 24.0
+offset_top = 10.0
+offset_right = 64.0
+offset_bottom = 50.0
 
 [node name="fadeout" parent="." unique_id=1746565657 instance=ExtResource("22_ru2r1")]
 visible = true

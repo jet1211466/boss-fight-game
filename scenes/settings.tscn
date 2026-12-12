@@ -7,13 +7,24 @@
 [ext_resource type="Script" uid="uid://qra8xh4puyfi" path="res://scripts/left_button.gd" id="4_es4n0"]
 [ext_resource type="Texture2D" uid="uid://dpu4qt1othmse" path="res://sprites/right.png" id="4_f4mfi"]
 [ext_resource type="Script" uid="uid://dw222ijk1avjc" path="res://scripts/sfx_volume_slider.gd" id="4_gjs24"]
+[ext_resource type="Script" uid="uid://iah4x20g6u4i" path="res://scripts/window_mode.gd" id="5_1g033"]
 [ext_resource type="Script" uid="uid://br2mgpfhq6snc" path="res://scripts/right_button.gd" id="6_gis3k"]
 [ext_resource type="PackedScene" uid="uid://plbunskrpick" path="res://scenes/exit_button.tscn" id="9_am25x"]
+[ext_resource type="Script" uid="uid://dbbjo583phbhd" path="res://scripts/left_button_shake.gd" id="10_01roj"]
+[ext_resource type="Script" uid="uid://ddb4t3j8v5vdb" path="res://scripts/screen_shake_mode.gd" id="10_oe2nd"]
 [ext_resource type="PackedScene" uid="uid://s4oqm4sann2f" path="res://scenes/fadein.tscn" id="10_uhhto"]
 [ext_resource type="PackedScene" uid="uid://bprhkgxx7t2yp" path="res://scenes/fadeout.tscn" id="11_1g033"]
+[ext_resource type="Script" uid="uid://r86gqm3hxjno" path="res://scripts/right_button_shake.gd" id="11_wqwn7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r6d6q"]
 bg_color = Color(0.45882353, 0.68235296, 0.8039216, 0.47843137)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oe2nd"]
+bg_color = Color(0.4, 0.6901961, 0.8, 0.50980395)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
@@ -67,8 +78,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 min_value = -80.0
-max_value = -5.0
-value = -10.0
+max_value = 0.0
 script = ExtResource("3_83j8s")
 
 [node name="sfxVolume" type="Control" parent="." unique_id=1440319246]
@@ -118,6 +128,7 @@ offset_left = -26.0
 offset_top = 223.0
 offset_right = 14.0
 offset_bottom = 263.0
+script = ExtResource("5_1g033")
 
 [node name="PanelContainer" type="PanelContainer" parent="windowMode" unique_id=124656802]
 layout_mode = 0
@@ -157,7 +168,7 @@ script = ExtResource("4_es4n0")
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_r6d6q")
 theme_override_font_sizes/font_size = 28
-text = "Full Screen"
+text = "Windowed"
 
 [node name="rightButton" type="TextureButton" parent="windowMode/HBoxContainer" unique_id=328371420]
 texture_filter = 1
@@ -166,19 +177,101 @@ texture_normal = ExtResource("4_f4mfi")
 stretch_mode = 5
 script = ExtResource("6_gis3k")
 
+[node name="screenShakeMode" type="Control" parent="." unique_id=912620160]
+anchors_preset = 0
+offset_left = -24.0
+offset_top = 360.0
+offset_right = 16.0
+offset_bottom = 400.0
+script = ExtResource("10_oe2nd")
+
+[node name="PanelContainer" type="PanelContainer" parent="screenShakeMode" unique_id=922165639]
+layout_mode = 0
+offset_left = 376.0
+offset_top = 56.0
+offset_right = 832.0
+offset_bottom = 136.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_r6d6q")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="screenShakeMode" unique_id=905883500]
+layout_mode = 0
+offset_left = 384.0
+offset_top = 48.0
+offset_right = 768.0
+offset_bottom = 144.0
+theme_override_constants/separation = 45
+metadata/_edit_lock_ = true
+
+[node name="screenShakeTitle" type="Label" parent="screenShakeMode/HBoxContainer" unique_id=183856517]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_r6d6q")
+theme_override_font_sizes/font_size = 24
+text = "
+Screen Shake
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="leftButtonShake" type="TextureButton" parent="screenShakeMode/HBoxContainer" unique_id=1478829528]
+texture_filter = 1
+layout_mode = 2
+texture_normal = ExtResource("3_6wm04")
+stretch_mode = 5
+script = ExtResource("10_01roj")
+
+[node name="screenShakeLabel" type="Label" parent="screenShakeMode/HBoxContainer" unique_id=721342748]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_r6d6q")
+theme_override_font_sizes/font_size = 28
+text = "On"
+
+[node name="rightButtonShake" type="TextureButton" parent="screenShakeMode/HBoxContainer" unique_id=726262776]
+texture_filter = 1
+layout_mode = 2
+texture_normal = ExtResource("4_f4mfi")
+stretch_mode = 5
+script = ExtResource("11_wqwn7")
+
 [node name="exitButton" parent="." unique_id=379264325 instance=ExtResource("9_am25x")]
 layout_mode = 0
-offset_left = 16.0
+offset_left = 24.0
 offset_top = 16.0
-offset_right = 56.0
+offset_right = 64.0
 offset_bottom = 56.0
 
+[node name="Panel" type="Panel" parent="." unique_id=771693817]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 592.0
+offset_right = 168.0
+offset_bottom = 632.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_oe2nd")
+
+[node name="Label" type="Label" parent="." unique_id=1168633458]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 592.0
+offset_right = 155.0
+offset_bottom = 632.0
+theme_override_fonts/font = ExtResource("2_r6d6q")
+theme_override_font_sizes/font_size = 32
+text = "Options"
+horizontal_alignment = 1
+
 [node name="fadein" parent="." unique_id=243522536 instance=ExtResource("10_uhhto")]
+visible = false
 
 [node name="fadeout" parent="." unique_id=1746565657 instance=ExtResource("11_1g033")]
-visible = true
 
 [connection signal="mouse_entered" from="windowMode/HBoxContainer/leftButton" to="windowMode/HBoxContainer/leftButton" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="windowMode/HBoxContainer/leftButton" to="windowMode/HBoxContainer/leftButton" method="_on_mouse_exited"]
+[connection signal="pressed" from="windowMode/HBoxContainer/leftButton" to="windowMode/HBoxContainer/leftButton" method="_on_pressed"]
 [connection signal="mouse_entered" from="windowMode/HBoxContainer/rightButton" to="windowMode/HBoxContainer/rightButton" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="windowMode/HBoxContainer/rightButton" to="windowMode/HBoxContainer/rightButton" method="_on_mouse_exited"]
+[connection signal="pressed" from="windowMode/HBoxContainer/rightButton" to="windowMode/HBoxContainer/rightButton" method="_on_pressed"]
+[connection signal="mouse_entered" from="screenShakeMode/HBoxContainer/leftButtonShake" to="screenShakeMode/HBoxContainer/leftButtonShake" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="screenShakeMode/HBoxContainer/leftButtonShake" to="screenShakeMode/HBoxContainer/leftButtonShake" method="_on_mouse_exited"]
+[connection signal="pressed" from="screenShakeMode/HBoxContainer/leftButtonShake" to="screenShakeMode/HBoxContainer/leftButtonShake" method="_on_pressed"]
+[connection signal="mouse_entered" from="screenShakeMode/HBoxContainer/rightButtonShake" to="screenShakeMode/HBoxContainer/rightButtonShake" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="screenShakeMode/HBoxContainer/rightButtonShake" to="screenShakeMode/HBoxContainer/rightButtonShake" method="_on_mouse_exited"]
+[connection signal="pressed" from="screenShakeMode/HBoxContainer/rightButtonShake" to="screenShakeMode/HBoxContainer/rightButtonShake" method="_on_pressed"]

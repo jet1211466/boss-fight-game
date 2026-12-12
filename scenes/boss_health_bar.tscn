@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://rxbmywndd4id"]
 
-[ext_resource type="Script" uid="uid://cslexe15r4vss" path="res://scripts/progress_bar.gd" id="1_snpb1"]
+[ext_resource type="Script" uid="uid://cslexe15r4vss" path="res://scripts/bossG_health_bar.gd" id="1_snpb1"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_s17tx"]
 

@@ -1,5 +1,5 @@
 extends ProgressBar
-@onready var Boss: bossGrumbleton = $"../boss"
+@onready var Boss: bossGrumbleton = $"../bossGrumbleton"
 @onready var label = $Label
 @onready var animationBar = $animationBar
 

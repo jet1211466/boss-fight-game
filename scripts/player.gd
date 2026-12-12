@@ -3,8 +3,8 @@ class_name Player
 signal healthChanged
 
 const SPEED = 300.0
-@onready var boss = $"../boss"
-@onready var floppaSound = $burenyuu
+@onready var boss = $"../bossGrumbleton"
+@onready var floppaSound = $bulletSFX
 @onready var gunCooldown = $gunCooldown
 var bullet = preload("res://scenes/bullet.tscn")
 var currentHealth = 100

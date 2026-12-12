@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://dunhe0h6ogubs"]
 
-[ext_resource type="Script" uid="uid://r6k1h5b25esi" path="res://scripts/boss.gd" id="1_neq0i"]
+[ext_resource type="Script" uid="uid://r6k1h5b25esi" path="res://scripts/bossGrumbleton.gd" id="1_neq0i"]
 [ext_resource type="Texture2D" uid="uid://b7ukehgcquckw" path="res://sprites/lordgrumbleton.png" id="2_2cdgk"]
 [ext_resource type="Texture2D" uid="uid://bxj5fjy2r6tx" path="res://sprites/warningbeam.png" id="3_jncid"]
 [ext_resource type="Script" uid="uid://u6un387krrdu" path="res://scripts/warning_beam.gd" id="4_qnbj4"]
 [ext_resource type="Texture2D" uid="uid://b0754ejxar4ow" path="res://sprites/hurtsquare.png" id="5_r3bxh"]
 [ext_resource type="Script" uid="uid://lvebvtrgguvy" path="res://scripts/hurt_square.gd" id="6_wqpjq"]
 [ext_resource type="AudioStream" uid="uid://ckmp0flhffj4l" path="res://music/bossmeowSFX.wav" id="7_2cdgk"]
+[ext_resource type="Script" uid="uid://jrf47eytpet" path="res://scripts/boss_death_sfx.gd" id="8_qsl3t"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kfxs2"]
 size = Vector2(112, 112)
@@ -75,3 +76,4 @@ one_shot = true
 [node name="bossDeathSFX" type="AudioStreamPlayer" parent="." unique_id=1443954111]
 stream = ExtResource("7_2cdgk")
 volume_db = -5.506
+script = ExtResource("8_qsl3t")

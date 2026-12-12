@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://35eea5d45fyq" path="res://sprites/catseat.png" id="2_r3g3c"]
 [ext_resource type="FontFile" uid="uid://cvp6f3tl7i1jt" path="res://fonts/HappyMonkey-Regular.ttf" id="2_s5g8n"]
 [ext_resource type="Script" uid="uid://duu2447t42o5w" path="res://scripts/jax.gd" id="3_r3g3c"]
+[ext_resource type="Script" uid="uid://yitvo2nhx5q" path="res://scripts/discord.gd" id="5_kait0"]
 [ext_resource type="Script" uid="uid://bk5pm553odu3u" path="res://scripts/play.gd" id="6_7yvfd"]
 [ext_resource type="Texture2D" uid="uid://cudgj6w260fp6" path="res://sprites/baddiscord.png" id="6_gjjcl"]
 [ext_resource type="Script" uid="uid://m7ua4cwram2c" path="res://scripts/shopbutton.gd" id="7_dfy5j"]
@@ -77,6 +78,7 @@ offset_top = 600.0
 offset_right = 1144.0
 offset_bottom = 640.0
 texture = ExtResource("6_gjjcl")
+script = ExtResource("5_kait0")
 
 [node name="jax" type="TextureButton" parent="." unique_id=1285266557]
 texture_filter = 1
@@ -150,6 +152,8 @@ offset_bottom = 632.0
 [node name="fadeout" parent="." unique_id=1746565657 instance=ExtResource("10_h73c4")]
 visible = true
 
+[connection signal="mouse_entered" from="discord" to="discord" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="discord" to="discord" method="_on_mouse_exited"]
 [connection signal="mouse_entered" from="jax" to="jax" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="jax" to="jax" method="_on_mouse_exited"]
 [connection signal="pressed" from="jax" to="jax" method="_on_pressed"]

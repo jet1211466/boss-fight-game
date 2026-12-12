@@ -29,7 +29,7 @@ scroll_offset = Vector2(896, 336)
 [node name="player" parent="." unique_id=38956447 instance=ExtResource("1_xmt2e")]
 position = Vector2(592, 536)
 
-[node name="boss" parent="." unique_id=12582126 instance=ExtResource("3_mueyb")]
+[node name="bossGrumbleton" parent="." unique_id=12582126 instance=ExtResource("3_mueyb")]
 position = Vector2(576, 184)
 
 [node name="bossHealthBar" parent="." unique_id=2100345793 instance=ExtResource("5_3o5e3")]
