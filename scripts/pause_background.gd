@@ -44,3 +44,11 @@ func triggerAnimation():
 
 func _on_shop_shop_pressed() -> void:
 	fadeinBG.trigger()
+
+
+func _on_mainmenu_main_menu_pressed() -> void:
+	fadeinBG.trigger()
+
+
+func _on_settings_settings_pressed() -> void:
+	fadeinBG.trigger()
