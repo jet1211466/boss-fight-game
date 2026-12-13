@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bu5qf7barbqx8" path="res://scenes/background.tscn" id="1_s17tx"]
 [ext_resource type="PackedScene" uid="uid://bl1j6p8m5t3c5" path="res://scenes/player.tscn" id="1_xmt2e"]
 [ext_resource type="PackedScene" uid="uid://dunhe0h6ogubs" path="res://scenes/boss.tscn" id="3_mueyb"]
+[ext_resource type="Script" uid="uid://b5ess66e0oi78" path="res://scripts/cam_shake.gd" id="4_c4qu0"]
 [ext_resource type="PackedScene" uid="uid://rxbmywndd4id" path="res://scenes/boss_health_bar.tscn" id="5_3o5e3"]
 [ext_resource type="Texture2D" uid="uid://csd25qlbt7hyj" path="res://sprites/apple .png" id="6_shs12"]
 [ext_resource type="PackedScene" uid="uid://c4cobjl8xdq0l" path="res://scenes/player_health_bar.tscn" id="6_wbf06"]
@@ -24,13 +25,17 @@ corner_radius_bottom_left = 8
 [node name="bossfight" type="Node2D" unique_id=463273865]
 
 [node name="background" parent="." unique_id=610201537 instance=ExtResource("1_s17tx")]
-scroll_offset = Vector2(896, 336)
+scroll_offset = Vector2(-8, -16)
 
 [node name="player" parent="." unique_id=38956447 instance=ExtResource("1_xmt2e")]
 position = Vector2(592, 536)
 
 [node name="bossGrumbleton" parent="." unique_id=12582126 instance=ExtResource("3_mueyb")]
 position = Vector2(576, 184)
+
+[node name="camShake" type="Camera2D" parent="." unique_id=178532176]
+position = Vector2(577, 326)
+script = ExtResource("4_c4qu0")
 
 [node name="bossHealthBar" parent="." unique_id=2100345793 instance=ExtResource("5_3o5e3")]
 

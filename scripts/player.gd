@@ -6,6 +6,7 @@ const SPEED = 300.0
 @onready var boss = $"../bossGrumbleton"
 @onready var floppaSound = $bulletSFX
 @onready var gunCooldown = $gunCooldown
+@onready var camera = $"../camShake"
 var bullet = preload("res://scenes/bullet.tscn")
 var currentHealth = 100
 
@@ -35,3 +36,7 @@ func shootBullet():
 	
 func hurt():
 	healthChanged.emit()
+
+
+	if ScreenShakeToggle.toggle == 0:
+		camera.start_shake(5.0)
