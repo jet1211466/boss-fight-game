@@ -4,9 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://duo5r2a1nqb04" path="res://sprites/maxwelljaxwellidk.png" id="2_qhqgy"]
 [ext_resource type="AudioStream" uid="uid://dnqx42b8peseu" path="res://sounds/Burenyuu .mp3" id="3_qhqgy"]
 [ext_resource type="Script" uid="uid://drxe3k2ji1onv" path="res://scripts/bullet_sfx.gd" id="4_dqkch"]
+[ext_resource type="Texture2D" uid="uid://cirey80grdd73" path="res://sprites/shieldbubble.png" id="5_qlg0r"]
+[ext_resource type="Script" uid="uid://4solm4uldj2" path="res://scripts/shield.gd" id="5_tuyoq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k656q"]
 size = Vector2(32, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xcuk0"]
+radius = 24.0
 
 [node name="player" type="CharacterBody2D" unique_id=38956447]
 script = ExtResource("1_g2els")
@@ -18,6 +23,7 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_qhqgy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1413636452]
+visible = false
 shape = SubResource("RectangleShape2D_k656q")
 
 [node name="bulletSFX" type="AudioStreamPlayer" parent="." unique_id=572876130]
@@ -29,3 +35,18 @@ script = ExtResource("4_dqkch")
 [node name="gunCooldown" type="Timer" parent="." unique_id=696288054]
 wait_time = 0.5
 one_shot = true
+
+[node name="shield" type="Area2D" parent="." unique_id=214836653]
+visible = false
+script = ExtResource("5_tuyoq")
+
+[node name="Sprite2D" type="Sprite2D" parent="shield" unique_id=1552656617]
+texture_filter = 1
+position = Vector2(-1.4305115e-06, -1.4305115e-06)
+scale = Vector2(1.4999999, 1.4999999)
+texture = ExtResource("5_qlg0r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="shield" unique_id=2106058141]
+shape = SubResource("CircleShape2D_xcuk0")
+
+[connection signal="area_entered" from="shield" to="shield" method="_on_area_entered"]

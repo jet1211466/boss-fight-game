@@ -11,15 +11,15 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pq7qv"]
-bg_color = Color(0.74886566, 0, 0.09611628, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wbf06"]
+bg_color = Color(1, 1, 1, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wbf06"]
-bg_color = Color(1, 1, 1, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pq7qv"]
+bg_color = Color(0.74886566, 0, 0.09611628, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
@@ -36,8 +36,19 @@ value = 100.0
 show_percentage = false
 script = ExtResource("1_axbfd")
 
+[node name="animationBar2" type="ProgressBar" parent="." unique_id=1671962923]
+modulate = Color(1, 1, 1, 0)
+show_behind_parent = true
+z_index = 1
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 24.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_wbf06")
+show_percentage = false
+
 [node name="animationBar" type="ProgressBar" parent="." unique_id=2087327029]
 show_behind_parent = true
+z_index = -1
 layout_mode = 0
 offset_right = 128.0
 offset_bottom = 24.0

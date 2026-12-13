@@ -15,10 +15,10 @@ func _ready() -> void:
 	
 func _on_boss_health_changed():
 	label.text = str(Boss.currentHealth) + " / 500"
-	value = Boss.currentHealth
 	
 	var tween = create_tween()
-	tween.tween_interval(0.2)
+	tween.tween_property(self, "value", Boss.currentHealth, 0.4)
+	tween.tween_interval(0.1)
 	tween.tween_property(animationBar, "value", Boss.currentHealth, 0.4)
 	
 	

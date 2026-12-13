@@ -1,12 +1,13 @@
 extends CharacterBody2D
 class_name Player
-signal healthChanged
+signal healthChanged(changedType: String)
 
 const SPEED = 300.0
 @onready var boss = $"../bossGrumbleton"
 @onready var floppaSound = $bulletSFX
 @onready var gunCooldown = $gunCooldown
 @onready var camera = $"../camShake"
+@onready var shield = $shield
 var bullet = preload("res://scenes/bullet.tscn")
 var currentHealth = 100
 
@@ -35,8 +36,19 @@ func shootBullet():
 	
 	
 func hurt():
-	healthChanged.emit()
-
+	if shield.visible ==  false:
+		healthChanged.emit("Hurt")
 
 	if ScreenShakeToggle.toggle == 0:
 		camera.start_shake(5.0)
+
+
+func _on_items_input_manager_apple_heal() -> void:
+	Itemssetter.apples -= 1
+	currentHealth += 10
+	healthChanged.emit("Heal")
+
+
+func _on_items_input_manager_burrito_shield() -> void:
+	Itemssetter.burritos -= 1
+	shield.trigger()
