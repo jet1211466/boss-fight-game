@@ -1,0 +1,34 @@
+extends Area2D
+class_name Lemon
+var tween: Tween
+
+func _ready() -> void:
+	$Timer.timeout.connect(onTimerTimeout)
+
+func onTimerTimeout() -> void:
+	goDown()
+
+func goDown():
+	tween = create_tween()
+	tween.tween_property(self, "position:y", 800, 0.6)
+
+func _process(_delta: float) -> void:
+	if position.y > 700:
+		queue_free()
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if body is Player:
+		body.currentHealth -= 10
+		body.hurt()
+
+
+func destruct():
+	if tween:
+		tween.kill()
+
+	$CollisionShape2D.set_deferred("disabled", true)
+	tween = create_tween()
+	tween.tween_property(self, "scale", Vector2(4.1, 4.1), 0.5).set_trans(Tween.TRANS_BOUNCE)
+	tween.tween_property(self, "scale", Vector2(0.0, 0.0), 0.2).set_ease(Tween.EASE_OUT)
+	tween.tween_callback(queue_free)

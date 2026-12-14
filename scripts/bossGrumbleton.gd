@@ -3,9 +3,10 @@ class_name bossGrumbleton
 signal healthChanged
 
 const BLADE = preload("res://scenes/blade.tscn")
+const LEMON = preload("res://scenes/bossLemon.tscn")
 @onready var hurtSquare = $hurtSquare
 @onready var bossDeathSFX = $bossDeathSFX
-var currentHealth = 500
+var currentHealth = 5
 var isDead: bool = false
 
 func _ready() -> void:
@@ -165,6 +166,10 @@ func death():
 	tween.tween_property(self, "scale", Vector2(0, 0), 0.5)
 	await bossDeathSFX.finished
 	tween.tween_callback(queue_free)
+
+	var lemon = LEMON.instantiate()
+	lemon.global_position = Vector2(576.0, 184.0)
+	get_tree().current_scene.add_child(lemon)
 
 
 func spawnAnimation():

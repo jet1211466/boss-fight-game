@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://dunhe0h6ogubs"]
 
-[ext_resource type="Script" uid="uid://r6k1h5b25esi" path="res://scripts/bossGrumbleton.gd" id="1_neq0i"]
-[ext_resource type="Texture2D" uid="uid://b7ukehgcquckw" path="res://sprites/lordgrumbleton.png" id="2_2cdgk"]
-[ext_resource type="Texture2D" uid="uid://bxj5fjy2r6tx" path="res://sprites/warningbeam.png" id="3_jncid"]
-[ext_resource type="Script" uid="uid://u6un387krrdu" path="res://scripts/warning_beam.gd" id="4_qnbj4"]
-[ext_resource type="Texture2D" uid="uid://b0754ejxar4ow" path="res://sprites/hurtsquare.png" id="5_r3bxh"]
-[ext_resource type="Script" uid="uid://lvebvtrgguvy" path="res://scripts/hurt_square.gd" id="6_wqpjq"]
-[ext_resource type="AudioStream" uid="uid://ckmp0flhffj4l" path="res://music/bossmeowSFX.wav" id="7_2cdgk"]
-[ext_resource type="Script" uid="uid://jrf47eytpet" path="res://scripts/boss_death_sfx.gd" id="8_qsl3t"]
+[ext_resource type="Script" uid="uid://r6k1h5b25esi" path="res://scripts/bossGrumbleton.gd" id="1_7a548"]
+[ext_resource type="Texture2D" uid="uid://b7ukehgcquckw" path="res://sprites/lordgrumbleton.png" id="2_fixup"]
+[ext_resource type="Texture2D" uid="uid://bxj5fjy2r6tx" path="res://sprites/warningbeam.png" id="3_isdxs"]
+[ext_resource type="Script" uid="uid://u6un387krrdu" path="res://scripts/warning_beam.gd" id="4_2qndv"]
+[ext_resource type="Texture2D" uid="uid://b0754ejxar4ow" path="res://sprites/hurtsquare.png" id="5_1l2nl"]
+[ext_resource type="Script" uid="uid://lvebvtrgguvy" path="res://scripts/hurt_square.gd" id="6_31dxd"]
+[ext_resource type="AudioStream" uid="uid://ckmp0flhffj4l" path="res://music/bossmeowSFX.wav" id="7_1hgjq"]
+[ext_resource type="Script" uid="uid://jrf47eytpet" path="res://scripts/boss_death_sfx.gd" id="8_ls205"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kfxs2"]
 size = Vector2(112, 112)
@@ -19,15 +19,15 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="boss" type="CharacterBody2D" unique_id=12582126]
+[node name="bossGrumbleton" type="CharacterBody2D" unique_id=12582126]
 scale = Vector2(1e-05, 1e-05)
-script = ExtResource("1_neq0i")
+script = ExtResource("1_7a548")
 
 [node name="bossSprite" type="Sprite2D" parent="." unique_id=718893992]
 texture_filter = 1
 position = Vector2(0, 5.8181815)
 scale = Vector2(2.7272725, 2.7272725)
-texture = ExtResource("2_2cdgk")
+texture = ExtResource("2_fixup")
 
 [node name="bossCollision" type="CollisionShape2D" parent="." unique_id=1864400062]
 position = Vector2(0, 5.8181815)
@@ -49,18 +49,17 @@ offset_bottom = -87.545456
 text = "Lord Grumbleton"
 
 [node name="warningBeam" type="Sprite2D" parent="." unique_id=652178320]
-visible = false
 modulate = Color(1, 1, 1, 0.6117647)
 scale = Vector2(6, 6)
-texture = ExtResource("3_jncid")
-script = ExtResource("4_qnbj4")
+texture = ExtResource("3_isdxs")
+script = ExtResource("4_2qndv")
 
 [node name="hurtSquare" type="Sprite2D" parent="." unique_id=1358170261]
 modulate = Color(1, 1, 1, 0)
 position = Vector2(6.7762636e-21, 5.8181815)
 scale = Vector2(2.75, 2.75)
-texture = ExtResource("5_r3bxh")
-script = ExtResource("6_wqpjq")
+texture = ExtResource("5_1l2nl")
+script = ExtResource("6_31dxd")
 
 [node name="bossAttackTimer" type="Timer" parent="." unique_id=1289170562]
 wait_time = 4.0
@@ -74,6 +73,6 @@ one_shot = true
 one_shot = true
 
 [node name="bossDeathSFX" type="AudioStreamPlayer" parent="." unique_id=1443954111]
-stream = ExtResource("7_2cdgk")
+stream = ExtResource("7_1hgjq")
 volume_db = -5.506
-script = ExtResource("8_qsl3t")
+script = ExtResource("8_ls205")

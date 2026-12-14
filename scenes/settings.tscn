@@ -168,7 +168,7 @@ script = ExtResource("4_es4n0")
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_r6d6q")
 theme_override_font_sizes/font_size = 28
-text = "Windowed"
+text = "Fullscreen"
 
 [node name="rightButton" type="TextureButton" parent="windowMode/HBoxContainer" unique_id=328371420]
 texture_filter = 1
@@ -259,9 +259,9 @@ text = "Options"
 horizontal_alignment = 1
 
 [node name="fadein" parent="." unique_id=243522536 instance=ExtResource("10_uhhto")]
+visible = false
 
 [node name="fadeout" parent="." unique_id=1746565657 instance=ExtResource("11_1g033")]
-visible = true
 
 [connection signal="mouse_entered" from="windowMode/HBoxContainer/leftButton" to="windowMode/HBoxContainer/leftButton" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="windowMode/HBoxContainer/leftButton" to="windowMode/HBoxContainer/leftButton" method="_on_mouse_exited"]
