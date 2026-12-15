@@ -3,12 +3,17 @@ class_name bossLemon
 signal healthChanged
 
 const LEMON = preload("res://scenes/lemon.tscn")
+const SMALLBEAM = preload("res://scenes/small_beam.tscn")
+const BIGBEAM = preload("res://scenes/big_beam.tscn")
+const maxHealth = 1000
 @onready var hurtSquare = $hurtSquare
 @onready var bossDeathSFX = $bossDeathSFX
+var healthBar = preload("res://scenes/boss_health_bar.tscn").instantiate()
 var currentHealth = 1000
 var isDead: bool = false
 
 func _ready() -> void:
+	add_child(healthBar)
 	spawnAnimation()
 	$bossAttackTimer.timeout.connect(onTimerTimeout)
 
@@ -36,37 +41,37 @@ func onTimerTimeout() -> void:
 
 func smallLemonRain():
 	if not isDead:
-		var beam = $smallBeam
 		var timer = $smallLemonRainTimer
 		var lemonPosy = (-160)
 		for i in range(10):
 			var lemonPosx = randf_range(160, 900)
 			var lemonPos = Vector2(lemonPosx, lemonPosy)
-			var beamPos = lemonPos + Vector2(0, 700)
+			var beamPos = lemonPos + Vector2(0, 100)
 			var lemon = LEMON.instantiate()
+			var beam = SMALLBEAM.instantiate()
 			lemon.global_position = lemonPos
 			lemon.scale = Vector2(2.5, 2.5)
+			get_tree().current_scene.add_child(beam)
 			beam.top_level = true
 			beam.global_position = beamPos
-			beam.beamAnimation()
 			get_tree().current_scene.add_child(lemon)
 			timer.start()
 			await timer.timeout
 
 func bigLemonRain():
 	if not isDead:
-		var beam = $bigBeam
 		var timer = $bigLemonRainTimer
 		var lemonPosy = (-160)
 		for i in range(5):
 			var lemonPosx = randf_range(160, 900)
 			var lemonPos = Vector2(lemonPosx, lemonPosy)
-			var beamPos = lemonPos + Vector2(0, 700)
+			var beamPos = lemonPos + Vector2(0, 100)
 			var lemon = LEMON.instantiate()
+			var beam = BIGBEAM.instantiate()
 			lemon.global_position = lemonPos
+			get_tree().current_scene.add_child(beam)
 			beam.top_level = true
 			beam.global_position = beamPos
-			beam.beamAnimation()
 			get_tree().current_scene.add_child(lemon)
 			timer.start()
 			await timer.timeout

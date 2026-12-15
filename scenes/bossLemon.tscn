@@ -2,9 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cdb52rlpxhuf2" path="res://scripts/boss_lemon.gd" id="1_ijb03"]
 [ext_resource type="Texture2D" uid="uid://clwhegjcl1pji" path="res://sprites/lemon.png" id="2_ijb03"]
-[ext_resource type="Script" uid="uid://bs81r6lrmp4xa" path="res://scripts/small_beam.gd" id="5_0dqk6"]
 [ext_resource type="Texture2D" uid="uid://2vkuxfc6fxuy" path="res://sprites/lemonhurt.png" id="5_ijb03"]
-[ext_resource type="Script" uid="uid://02jkiy3wfmat" path="res://scripts/big_beam.gd" id="6_ijb03"]
 [ext_resource type="Script" uid="uid://lvebvtrgguvy" path="res://scripts/hurt_square.gd" id="6_rwmep"]
 [ext_resource type="AudioStream" uid="uid://ckmp0flhffj4l" path="res://music/bossmeowSFX.wav" id="7_y6nvg"]
 [ext_resource type="Script" uid="uid://jrf47eytpet" path="res://scripts/boss_death_sfx.gd" id="8_6cjlu"]
@@ -45,7 +43,8 @@ offset_left = -66.90909
 offset_top = -110.545456
 offset_right = 67.09091
 offset_bottom = -87.545456
-text = "Lord Grumbleton"
+text = "Lemon"
+horizontal_alignment = 1
 
 [node name="hurtSquare" type="Sprite2D" parent="." unique_id=1358170261]
 modulate = Color(1, 1, 1, 0)
@@ -54,25 +53,8 @@ scale = Vector2(2.75, 2.75)
 texture = ExtResource("5_ijb03")
 script = ExtResource("6_rwmep")
 
-[node name="smallBeam" type="ColorRect" parent="." unique_id=820244082]
-modulate = Color(1, 1, 1, 0.6117647)
-offset_top = -336.0
-offset_right = 100.0
-offset_bottom = 1164.0
-color = Color(0.6745098, 0.19607843, 0.19607843, 1)
-script = ExtResource("5_0dqk6")
-
-[node name="bigBeam" type="ColorRect" parent="." unique_id=1972205926]
-modulate = Color(1, 1, 1, 0.6117647)
-offset_left = -72.0
-offset_top = -336.0
-offset_right = 72.0
-offset_bottom = 364.0
-color = Color(0.6745098, 0.19607843, 0.19607843, 1)
-script = ExtResource("6_ijb03")
-
 [node name="bossAttackTimer" type="Timer" parent="." unique_id=1289170562]
-wait_time = 3.0
+wait_time = 6.0
 autostart = true
 
 [node name="bossMovementTimer" type="Timer" parent="." unique_id=1823280866]
@@ -80,11 +62,10 @@ wait_time = 2.0
 one_shot = true
 
 [node name="smallLemonRainTimer" type="Timer" parent="." unique_id=1884061753]
-wait_time = 0.5
+wait_time = 0.7
 one_shot = true
 
 [node name="bigLemonRainTimer" type="Timer" parent="." unique_id=1666442039]
-wait_time = 0.7
 one_shot = true
 
 [node name="bossDeathSFX" type="AudioStreamPlayer" parent="." unique_id=1443954111]

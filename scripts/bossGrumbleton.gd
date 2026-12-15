@@ -4,12 +4,15 @@ signal healthChanged
 
 const BLADE = preload("res://scenes/blade.tscn")
 const LEMON = preload("res://scenes/bossLemon.tscn")
+const maxHealth = 500
+var healthBar = preload("res://scenes/boss_health_bar.tscn").instantiate()
 @onready var hurtSquare = $hurtSquare
 @onready var bossDeathSFX = $bossDeathSFX
 var currentHealth = 500
 var isDead: bool = false
 
 func _ready() -> void:
+	add_child(healthBar)
 	spawnAnimation()
 	$bossAttackTimer.timeout.connect(onTimerTimeout)
 

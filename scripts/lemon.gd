@@ -1,6 +1,4 @@
-extends Area2D
-class_name Lemon
-var tween: Tween
+extends Blade
 
 func _ready() -> void:
 	$Timer.timeout.connect(onTimerTimeout)
@@ -10,7 +8,7 @@ func onTimerTimeout() -> void:
 
 func goDown():
 	tween = create_tween()
-	tween.tween_property(self, "position:y", 600, 0.6)
+	tween.tween_property(self, "position:y", 800, 0.6)
 
 func _process(_delta: float) -> void:
 	if position.y > 700:

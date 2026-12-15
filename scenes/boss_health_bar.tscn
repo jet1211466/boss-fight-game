@@ -26,6 +26,7 @@ corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
 [node name="bossHealthBar" type="ProgressBar" unique_id=2100345793]
+top_level = true
 offset_left = 320.0
 offset_top = 16.0
 offset_right = 832.0

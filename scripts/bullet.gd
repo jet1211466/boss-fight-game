@@ -1,5 +1,6 @@
 extends Area2D
 const SPEED = 900.0
+var bosses = [bossGrumbleton, bossLemon]
 var direction = Vector2.ZERO
 
 func _process(delta: float) -> void:
@@ -8,7 +9,8 @@ func _process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if body is bossGrumbleton or body is bossLemon:
-		body.currentHealth -= 5
-		body.hurt()
-		queue_free()
+	for boss in bosses:
+		if is_instance_of(body, boss):
+			body.currentHealth -= 5
+			body.hurt()
+			queue_free()

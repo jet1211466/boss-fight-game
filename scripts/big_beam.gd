@@ -2,9 +2,6 @@ extends ColorRect
 
 
 func _ready() -> void:
-	visible = false
-	
-func beamAnimation():
 	visible = true
 	modulate.a = 1.0
 	var tween = create_tween()

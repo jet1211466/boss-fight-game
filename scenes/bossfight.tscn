@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://bl1j6p8m5t3c5" path="res://scenes/player.tscn" id="1_xmt2e"]
 [ext_resource type="PackedScene" uid="uid://dunhe0h6ogubs" path="res://scenes/bossGrumbleton.tscn" id="3_mueyb"]
 [ext_resource type="Script" uid="uid://b5ess66e0oi78" path="res://scripts/cam_shake.gd" id="4_c4qu0"]
-[ext_resource type="PackedScene" uid="uid://rxbmywndd4id" path="res://scenes/boss_health_bar.tscn" id="5_3o5e3"]
 [ext_resource type="Texture2D" uid="uid://csd25qlbt7hyj" path="res://sprites/apple .png" id="6_shs12"]
 [ext_resource type="PackedScene" uid="uid://c4cobjl8xdq0l" path="res://scenes/player_health_bar.tscn" id="6_wbf06"]
 [ext_resource type="PackedScene" uid="uid://s4oqm4sann2f" path="res://scenes/fadein.tscn" id="7_3o5e3"]
@@ -37,8 +36,6 @@ position = Vector2(576, 184)
 [node name="camShake" type="Camera2D" parent="." unique_id=178532176]
 position = Vector2(577, 326)
 script = ExtResource("4_c4qu0")
-
-[node name="bossHealthBar" parent="." unique_id=2100345793 instance=ExtResource("5_3o5e3")]
 
 [node name="playerHealthBar" parent="." unique_id=18112612 instance=ExtResource("6_wbf06")]
 

@@ -1,5 +1,5 @@
 extends ProgressBar
-@onready var Boss: bossGrumbleton = $"../bossGrumbleton"
+@onready var Boss: Node2D = get_parent()
 @onready var label = $Label
 @onready var animationBar = $animationBar
 
@@ -10,11 +10,11 @@ func _ready() -> void:
 	animationBar.max_value = Boss.currentHealth
 	animationBar.value = Boss.currentHealth
 	
-	label.text = str(Boss.currentHealth) + " / 500"
+	label.text = str(Boss.currentHealth) + " / " + str(Boss.maxHealth)
 	Boss.healthChanged.connect(_on_boss_health_changed)
 	
 func _on_boss_health_changed():
-	label.text = str(Boss.currentHealth) + " / 500"
+	label.text = str(Boss.currentHealth) + " / " + str(Boss.maxHealth)
 	
 	var tween = create_tween()
 	tween.tween_property(self, "value", Boss.currentHealth, 0.4)

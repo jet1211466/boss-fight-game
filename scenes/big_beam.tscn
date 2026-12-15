@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cl4v312fsc3rt"]
+
+[ext_resource type="Script" uid="uid://02jkiy3wfmat" path="res://scripts/big_beam.gd" id="1_xdchw"]
+
+[node name="bigBeam" type="ColorRect" unique_id=209961101]
+visible = false
+modulate = Color(1, 1, 1, 0.6117647)
+offset_left = -72.0
+offset_top = -336.0
+offset_right = 72.0
+offset_bottom = 472.0
+color = Color(0.6745098, 0.19607843, 0.19607843, 1)
+script = ExtResource("1_xdchw")

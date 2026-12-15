@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bs81r6lrmp4xa" path="res://scripts/small_beam.gd" id="1_tgtsj"]
 
-[node name="smallBeam" type="ColorRect" unique_id=1217604899]
+[node name="smallBeam" type="ColorRect" unique_id=88141028]
+visible = false
 modulate = Color(1, 1, 1, 0.6117647)
 offset_top = -336.0
 offset_right = 100.0
