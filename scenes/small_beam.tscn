@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bsq0p3jcmud4j"]
+
+[ext_resource type="Script" uid="uid://bs81r6lrmp4xa" path="res://scripts/small_beam.gd" id="1_tgtsj"]
+
+[node name="smallBeam" type="ColorRect" unique_id=1217604899]
+modulate = Color(1, 1, 1, 0.6117647)
+offset_top = -336.0
+offset_right = 100.0
+offset_bottom = 1164.0
+color = Color(0.6745098, 0.19607843, 0.19607843, 1)
+script = ExtResource("1_tgtsj")

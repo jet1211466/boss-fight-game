@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://clwhegjcl1pji" path="res://sprites/lemon.png" id="2_ijb03"]
 [ext_resource type="Script" uid="uid://bs81r6lrmp4xa" path="res://scripts/small_beam.gd" id="5_0dqk6"]
 [ext_resource type="Texture2D" uid="uid://2vkuxfc6fxuy" path="res://sprites/lemonhurt.png" id="5_ijb03"]
+[ext_resource type="Script" uid="uid://02jkiy3wfmat" path="res://scripts/big_beam.gd" id="6_ijb03"]
 [ext_resource type="Script" uid="uid://lvebvtrgguvy" path="res://scripts/hurt_square.gd" id="6_rwmep"]
 [ext_resource type="AudioStream" uid="uid://ckmp0flhffj4l" path="res://music/bossmeowSFX.wav" id="7_y6nvg"]
 [ext_resource type="Script" uid="uid://jrf47eytpet" path="res://scripts/boss_death_sfx.gd" id="8_6cjlu"]
@@ -68,7 +69,7 @@ offset_top = -336.0
 offset_right = 72.0
 offset_bottom = 364.0
 color = Color(0.6745098, 0.19607843, 0.19607843, 1)
-script = ExtResource("5_0dqk6")
+script = ExtResource("6_ijb03")
 
 [node name="bossAttackTimer" type="Timer" parent="." unique_id=1289170562]
 wait_time = 3.0
@@ -79,7 +80,7 @@ wait_time = 2.0
 one_shot = true
 
 [node name="smallLemonRainTimer" type="Timer" parent="." unique_id=1884061753]
-wait_time = 0.2
+wait_time = 0.5
 one_shot = true
 
 [node name="bigLemonRainTimer" type="Timer" parent="." unique_id=1666442039]

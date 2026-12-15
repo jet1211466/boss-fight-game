@@ -6,7 +6,7 @@ const BLADE = preload("res://scenes/blade.tscn")
 const LEMON = preload("res://scenes/bossLemon.tscn")
 @onready var hurtSquare = $hurtSquare
 @onready var bossDeathSFX = $bossDeathSFX
-var currentHealth = 5
+var currentHealth = 500
 var isDead: bool = false
 
 func _ready() -> void:
@@ -168,9 +168,8 @@ func death():
 	tween.tween_callback(queue_free)
 
 	var lemon = LEMON.instantiate()
-	lemon.global_position = Vector2(576.0, 184.0)
 	get_tree().current_scene.add_child(lemon)
-
+	lemon.global_position = Vector2(576.0, 184.0)
 
 func spawnAnimation():
 	var tween = create_tween()

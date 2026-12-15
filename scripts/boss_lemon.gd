@@ -14,7 +14,6 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	move_and_slide()
 	if currentHealth == 0 and not isDead:
 		isDead = true
 		death()
@@ -43,9 +42,10 @@ func smallLemonRain():
 		for i in range(10):
 			var lemonPosx = randf_range(160, 900)
 			var lemonPos = Vector2(lemonPosx, lemonPosy)
-			var beamPos = lemonPos + Vector2(0, 500)
+			var beamPos = lemonPos + Vector2(0, 700)
 			var lemon = LEMON.instantiate()
 			lemon.global_position = lemonPos
+			lemon.scale = Vector2(2.5, 2.5)
 			beam.top_level = true
 			beam.global_position = beamPos
 			beam.beamAnimation()
@@ -61,7 +61,7 @@ func bigLemonRain():
 		for i in range(5):
 			var lemonPosx = randf_range(160, 900)
 			var lemonPos = Vector2(lemonPosx, lemonPosy)
-			var beamPos = lemonPos + Vector2(0, 500)
+			var beamPos = lemonPos + Vector2(0, 700)
 			var lemon = LEMON.instantiate()
 			lemon.global_position = lemonPos
 			beam.top_level = true
