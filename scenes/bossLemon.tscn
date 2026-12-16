@@ -18,6 +18,7 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
 [node name="bossLemon" type="CharacterBody2D" unique_id=12582126]
+scale = Vector2(1e-05, 1e-05)
 script = ExtResource("1_ijb03")
 
 [node name="bossSprite" type="Sprite2D" parent="." unique_id=718893992]

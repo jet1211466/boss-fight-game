@@ -31,12 +31,14 @@ func hurt():
 func onTimerTimeout() -> void:
 	if not isDead:
 		print("timer fired")
-		var choice = randi_range(0, 1)
+		var choice = randi_range(0, 2)
 		
 		if choice == 0:
 			smallLemonRain()
-		if choice == 1:
+		elif choice == 1:
 			bigLemonRain()
+		elif choice == 2:
+			giantLemon()
 
 
 func smallLemonRain():
@@ -46,7 +48,7 @@ func smallLemonRain():
 		for i in range(10):
 			var lemonPosx = randf_range(160, 900)
 			var lemonPos = Vector2(lemonPosx, lemonPosy)
-			var beamPos = lemonPos + Vector2(0, 100)
+			var beamPos = lemonPos + Vector2(0, 100) - Vector2(60, 0)
 			var lemon = LEMON.instantiate()
 			var beam = SMALLBEAM.instantiate()
 			lemon.global_position = lemonPos
@@ -65,7 +67,7 @@ func bigLemonRain():
 		for i in range(5):
 			var lemonPosx = randf_range(160, 900)
 			var lemonPos = Vector2(lemonPosx, lemonPosy)
-			var beamPos = lemonPos + Vector2(0, 100)
+			var beamPos = lemonPos + Vector2(0, 100) - Vector2(60, 0)
 			var lemon = LEMON.instantiate()
 			var beam = BIGBEAM.instantiate()
 			lemon.global_position = lemonPos
@@ -76,8 +78,19 @@ func bigLemonRain():
 			timer.start()
 			await timer.timeout
 
-
-
+func giantLemon():
+	if not isDead:
+		var lemonPos = Vector2(580, -300)
+		var beamPos = Vector2(200, -96)
+		var lemon = LEMON.instantiate()
+		var beam = BIGBEAM.instantiate()
+		get_tree().current_scene.add_child(beam)
+		beam.top_level = true
+		beam.global_position = beamPos
+		beam.scale = Vector2(5.0, 5.0)
+		get_tree().current_scene.add_child(lemon)
+		lemon.global_position = lemonPos
+		lemon.scale = Vector2(15.0, 15.0)
 
 func death():
 	bossDeathSFX.play()
