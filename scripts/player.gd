@@ -4,6 +4,7 @@ signal healthChanged(changedType: String)
 
 const SPEED = 300.0
 @onready var floppaSound = $bulletSFX
+@onready var hurtSFX = $hurtSFX
 @onready var gunCooldown = $gunCooldown
 @onready var camera = $"../camShake"
 @onready var shield = $shield
@@ -38,6 +39,7 @@ func shootBullet():
 
 
 func hurt():
+	hurtSFX.play()
 	if shield.visible ==  false:
 		healthChanged.emit("Hurt")
 
