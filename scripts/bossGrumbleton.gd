@@ -10,13 +10,13 @@ var gold = preload("res://scenes/gold_anim.tscn")
 @onready var hurtSquare = $hurtSquare
 @onready var bossDeathSFX = $bossDeathSFX
 @onready var camera = $"../camShake"
-var currentHealth = 5
+var currentHealth = CurrentBoss.bossGrumbletonHP
 var isDead: bool = false
 
 func _ready() -> void:
-	add_child(healthBar)
-	spawnAnimation()
-	$bossAttackTimer.timeout.connect(onTimerTimeout)
+		add_child(healthBar)
+		spawnAnimation()
+		$bossAttackTimer.timeout.connect(onTimerTimeout)
 
 
 func _physics_process(_delta: float) -> void:
@@ -29,6 +29,7 @@ func hurt():
 	if currentHealth >= 0:
 		healthChanged.emit()
 		hurtSquare.flash()
+		CurrentBoss.bossGrumbletonHP = currentHealth
 
 func onTimerTimeout() -> void:
 	if not isDead:
@@ -165,6 +166,7 @@ func rest():
 
 
 func death():
+	Gold.goldOrigin = 20
 	if ScreenShakeToggle.toggle == 0:
 		camera.start_shake(6.0)
 	bossDeathSFX.play()
@@ -192,6 +194,9 @@ func death():
 	var lemon = LEMON.instantiate()
 	get_tree().current_scene.add_child(lemon)
 	lemon.global_position = Vector2(576.0, 184.0)
+
+	CurrentBoss.currentBoss = 2
+
 	await get_tree().create_timer(1.0).timeout
 	queue_free()
 

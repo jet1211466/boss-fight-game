@@ -23,6 +23,7 @@ Music="*uid://dvv1g246lcslc"
 SoundVolumes="*uid://revt0lmkj8tg"
 ScreenShakeToggle="*uid://bbc452v3l5ybn"
 WindowModeVariable="*uid://dndv5kwgwjdpk"
+CurrentBoss="*uid://bk6fsif5y7l33"
 
 [display]
 
