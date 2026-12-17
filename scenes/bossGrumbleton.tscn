@@ -19,7 +19,7 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="bossGrumbleton" type="CharacterBody2D" unique_id=12582126]
+[node name="bossGrumbleton" type="CharacterBody2D" unique_id=12582126 groups=["boss"]]
 scale = Vector2(1e-05, 1e-05)
 script = ExtResource("1_7a548")
 

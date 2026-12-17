@@ -3,13 +3,13 @@ class_name Player
 signal healthChanged(changedType: String)
 
 const SPEED = 300.0
-@onready var boss = $"../bossGrumbleton"
 @onready var floppaSound = $bulletSFX
 @onready var gunCooldown = $gunCooldown
 @onready var camera = $"../camShake"
 @onready var shield = $shield
 var bullet = preload("res://scenes/bullet.tscn")
 var currentHealth = 100
+var shieldOn: bool = false
 
 
 func _physics_process(_delta: float) -> void:
@@ -28,13 +28,15 @@ func processMovement() -> void:
 	
 
 func shootBullet():
+	var currentBoss = get_tree().get_first_node_in_group("boss")
 	floppaSound.play()
-	var newBullet = bullet.instantiate()
-	newBullet.global_position = global_position
-	newBullet.direction = global_position.direction_to(boss.global_position)
-	get_tree().current_scene.add_child(newBullet)
-	
-	
+	if currentBoss:
+		var newBullet = bullet.instantiate()
+		newBullet.global_position = global_position
+		newBullet.direction = global_position.direction_to(currentBoss.global_position)
+		get_tree().current_scene.add_child(newBullet)
+
+
 func hurt():
 	if shield.visible ==  false:
 		healthChanged.emit("Hurt")
@@ -51,4 +53,5 @@ func _on_items_input_manager_apple_heal() -> void:
 
 func _on_items_input_manager_burrito_shield() -> void:
 	Itemssetter.burritos -= 1
+	shieldOn = true
 	shield.trigger()

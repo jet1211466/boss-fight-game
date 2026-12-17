@@ -16,7 +16,7 @@ func _process(_delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if body is Player:
+	if body is Player and body.shieldOn == false:
 		body.currentHealth -= 10
 		body.hurt()
 

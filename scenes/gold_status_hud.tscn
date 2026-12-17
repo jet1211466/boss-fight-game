@@ -12,6 +12,7 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
 [node name="goldStatusHUD" type="PanelContainer" unique_id=449922289]
+process_mode = 3
 offset_left = 8.0
 offset_top = 576.0
 offset_right = 168.0
@@ -20,13 +21,11 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_4hago")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=60049550]
 layout_mode = 2
-metadata/_edit_lock_ = true
 
 [node name="goldSprite" type="TextureRect" parent="HBoxContainer" unique_id=1910327742]
 texture_filter = 1
 layout_mode = 2
 texture = ExtResource("1_0vvva")
-metadata/_edit_lock_ = true
 
 [node name="goldAmountLabel" type="Label" parent="HBoxContainer" unique_id=98052731]
 layout_mode = 2

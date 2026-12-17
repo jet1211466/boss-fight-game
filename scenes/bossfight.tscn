@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://bprhkgxx7t2yp" path="res://scenes/fadeout.tscn" id="8_wbf06"]
 [ext_resource type="Script" uid="uid://bbpi0nfl6fgij" path="res://scripts/burrito_amount.gd" id="10_l2mwo"]
 [ext_resource type="Script" uid="uid://dibbiiinvq4ec" path="res://scripts/items_input_manager.gd" id="12_fhro2"]
+[ext_resource type="PackedScene" uid="uid://ei57d5nutlb1" path="res://scenes/gold_status_hud.tscn" id="15_fhro2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xcuk0"]
 bg_color = Color(0.4284708, 0.6077919, 0.69621956, 0.59607846)
@@ -117,6 +118,14 @@ visible = false
 
 [node name="fadeout" parent="." unique_id=1746565657 instance=ExtResource("8_wbf06")]
 visible = true
+
+[node name="goldStatusHUD" parent="." unique_id=449922289 instance=ExtResource("15_fhro2")]
+visible = false
+modulate = Color(1, 1, 1, 0)
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 176.0
+offset_bottom = 80.0
 
 [connection signal="healthChanged" from="player" to="playerHealthBar" method="_on_player_health_changed"]
 [connection signal="appleHeal" from="itemsInputManager" to="player" method="_on_items_input_manager_apple_heal"]

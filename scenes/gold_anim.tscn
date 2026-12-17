@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://potvfet1sv8w"]
+
+[ext_resource type="Texture2D" uid="uid://biqoc31rcp61c" path="res://sprites/gold.png" id="1_pk7jh"]
+[ext_resource type="Script" uid="uid://decuyu8q3sxnn" path="res://scripts/gold_anim.gd" id="2_hyb44"]
+[ext_resource type="AudioStream" uid="uid://cacr5o7lub4kn" path="res://sounds/sfx_coin.ogg" id="3_toxdr"]
+
+[node name="goldAnim" type="Sprite2D" unique_id=1627288824]
+process_mode = 3
+modulate = Color(1, 1, 1, 0)
+z_index = 2
+texture_filter = 1
+position = Vector2(1.5258789e-05, 7.6293945e-06)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_pk7jh")
+script = ExtResource("2_hyb44")
+
+[node name="goldSound" type="AudioStreamPlayer" parent="." unique_id=2074138180]
+stream = ExtResource("3_toxdr")
+volume_db = -6.842
+autoplay = true
+max_polyphony = 8
