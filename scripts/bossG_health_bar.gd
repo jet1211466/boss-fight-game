@@ -5,9 +5,9 @@ extends ProgressBar
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	max_value = Boss.currentHealth
+	max_value = Boss.maxHealth
 	value = Boss.currentHealth
-	animationBar.max_value = Boss.currentHealth
+	animationBar.max_value = Boss.maxHealth
 	animationBar.value = Boss.currentHealth
 	
 	label.text = str(Boss.currentHealth) + " / " + str(Boss.maxHealth)
