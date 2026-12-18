@@ -9,7 +9,9 @@ var healthBar = preload("res://scenes/boss_health_bar.tscn").instantiate()
 var gold = preload("res://scenes/gold_anim.tscn")
 @onready var hurtSquare = $hurtSquare
 @onready var bossDeathSFX = $bossDeathSFX
+@onready var bossHurtSFX = $bossHurtSFX
 @onready var camera = $"../camShake"
+@onready var bossfight: Node2D = get_parent()
 var currentHealth = CurrentBoss.bossGrumbletonHP
 var isDead: bool = false
 
@@ -29,6 +31,7 @@ func hurt():
 	if currentHealth >= 0:
 		healthChanged.emit()
 		hurtSquare.flash()
+		bossHurtSFX.play()
 		CurrentBoss.bossGrumbletonHP = currentHealth
 
 func onTimerTimeout() -> void:
@@ -166,6 +169,7 @@ func rest():
 
 
 func death():
+	bossfight.doneCollectingCoin = false
 	Gold.goldOrigin = 20
 	if ScreenShakeToggle.toggle == 0:
 		camera.start_shake(6.0)
@@ -186,6 +190,7 @@ func death():
 		get_tree().current_scene.add_child(goldInstance)
 		print("gold ran")
 		await get_tree().create_timer(0.1).timeout
+	bossfight.doneCollectingCoin = true
 	await get_tree().create_timer(0.5).timeout
 	tween = create_tween()
 	tween.tween_property(goldStatusHUD, "modulate:a", 0.0, 0.2)

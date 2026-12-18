@@ -1,4 +1,5 @@
 extends Button
+@onready var buySFX = $"../../../buysound"
 
 func _ready() -> void:
 	pivot_offset_ratio = Vector2(0.5, 0.5)
@@ -17,3 +18,4 @@ func _on_pressed() -> void:
 	if Gold.gold >= 5:
 		Gold.gold -= 5
 		Itemssetter.apples += 1
+		buySFX.play()

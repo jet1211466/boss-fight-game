@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://lvebvtrgguvy" path="res://scripts/hurt_square.gd" id="6_31dxd"]
 [ext_resource type="AudioStream" uid="uid://ckmp0flhffj4l" path="res://music/bossmeowSFX.wav" id="7_1hgjq"]
 [ext_resource type="Script" uid="uid://jrf47eytpet" path="res://scripts/boss_death_sfx.gd" id="8_ls205"]
+[ext_resource type="Script" uid="uid://bwfqloed33occ" path="res://scripts/boss_hurt_sfx.gd" id="9_fixup"]
+[ext_resource type="AudioStream" uid="uid://bv61cel4pjw7" path="res://sounds/sfx_hurt.wav" id="9_isdxs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kfxs2"]
 size = Vector2(112, 112)
@@ -76,3 +78,7 @@ one_shot = true
 stream = ExtResource("7_1hgjq")
 volume_db = -5.506
 script = ExtResource("8_ls205")
+
+[node name="bossHurtSFX" type="AudioStreamPlayer" parent="." unique_id=511112961]
+stream = ExtResource("9_isdxs")
+script = ExtResource("9_fixup")

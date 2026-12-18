@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cdok1vm77hrwc" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://duo5r2a1nqb04" path="res://sprites/maxwelljaxwellidk.png" id="2_qhqgy"]
-[ext_resource type="AudioStream" uid="uid://dnqx42b8peseu" path="res://sounds/Burenyuu .mp3" id="3_qhqgy"]
 [ext_resource type="Script" uid="uid://drxe3k2ji1onv" path="res://scripts/bullet_sfx.gd" id="4_dqkch"]
 [ext_resource type="AudioStream" uid="uid://m7wjc7m5ywrq" path="res://sounds/sfx_bump.ogg" id="5_fjrip"]
 [ext_resource type="Texture2D" uid="uid://cirey80grdd73" path="res://sprites/shieldbubble.png" id="5_qlg0r"]
+[ext_resource type="AudioStream" uid="uid://q0k0ruovp38r" path="res://sounds/353624__jofae__game-shot-light-gun.wav" id="5_smehm"]
 [ext_resource type="Script" uid="uid://4solm4uldj2" path="res://scripts/shield.gd" id="5_tuyoq"]
 [ext_resource type="Script" uid="uid://kp2p3o5t7j3m" path="res://scripts/hurt_sfx.gd" id="6_smehm"]
 
@@ -29,7 +29,7 @@ visible = false
 shape = SubResource("RectangleShape2D_k656q")
 
 [node name="bulletSFX" type="AudioStreamPlayer" parent="." unique_id=572876130]
-stream = ExtResource("3_qhqgy")
+stream = ExtResource("5_smehm")
 volume_db = -11.356
 max_polyphony = 8
 script = ExtResource("4_dqkch")

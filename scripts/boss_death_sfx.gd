@@ -1,4 +1,4 @@
 extends AudioStreamPlayer
 
-func _process(_delta: float) -> void:
+func _ready() -> void:
 	volume_db = SoundVolumes.sfxVolume

@@ -22,8 +22,10 @@
 [ext_resource type="Script" uid="uid://dad120e7l0tiu" path="res://scripts/burrito_sprite.gd" id="18_yuijs"]
 [ext_resource type="Script" uid="uid://digr5mlu8vxcd" path="res://scripts/buyburrito.gd" id="19_aa4hd"]
 [ext_resource type="PackedScene" uid="uid://ei57d5nutlb1" path="res://scenes/gold_status_hud.tscn" id="22_lxs01"]
+[ext_resource type="AudioStream" uid="uid://bxi67k2ip75fg" path="res://sounds/freesound_community-cash-register-purchase-87313.mp3" id="22_ouqob"]
 [ext_resource type="PackedScene" uid="uid://bprhkgxx7t2yp" path="res://scenes/fadeout.tscn" id="22_ru2r1"]
 [ext_resource type="PackedScene" uid="uid://plbunskrpick" path="res://scenes/exit_button.tscn" id="23_mihhf"]
+[ext_resource type="Script" uid="uid://cdqw2h8l2iafw" path="res://scripts/buysound.gd" id="23_p0at6"]
 [ext_resource type="PackedScene" uid="uid://s4oqm4sann2f" path="res://scenes/fadein.tscn" id="26_5lclc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j14q8"]
@@ -497,6 +499,11 @@ theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_7mqwv")
 text = "BUY - 10g"
 script = ExtResource("19_aa4hd")
 
+[node name="buysound" type="AudioStreamPlayer" parent="itemPreviewManager" unique_id=888877039]
+stream = ExtResource("22_ouqob")
+max_polyphony = 10
+script = ExtResource("23_p0at6")
+
 [node name="goldStatusHUD" parent="." unique_id=449922289 instance=ExtResource("22_lxs01")]
 layout_mode = 0
 offset_left = 24.0
@@ -523,6 +530,7 @@ visible = true
 [connection signal="pressed" from="itemSelecterManager/items/burritoButton" to="itemSelecterManager/items/burritoButton" method="_on_pressed"]
 [connection signal="mouse_entered" from="itemPreviewManager/strawberrycookie/info/buystrawberry" to="itemPreviewManager/strawberrycookie/info/buystrawberry" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="itemPreviewManager/strawberrycookie/info/buystrawberry" to="itemPreviewManager/strawberrycookie/info/buystrawberry" method="_on_mouse_exited"]
+[connection signal="pressed" from="itemPreviewManager/strawberrycookie/info/buystrawberry" to="itemPreviewManager/strawberrycookie/info/buystrawberry" method="_on_pressed"]
 [connection signal="mouse_entered" from="itemPreviewManager/vanillacookie/info/buyvanilla" to="itemPreviewManager/vanillacookie/info/buyvanilla" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="itemPreviewManager/vanillacookie/info/buyvanilla" to="itemPreviewManager/vanillacookie/info/buyvanilla" method="_on_mouse_exited"]
 [connection signal="mouse_entered" from="itemPreviewManager/apple/info/buyapple" to="itemPreviewManager/apple/info/buyapple" method="_on_mouse_entered"]
@@ -530,3 +538,4 @@ visible = true
 [connection signal="pressed" from="itemPreviewManager/apple/info/buyapple" to="itemPreviewManager/apple/info/buyapple" method="_on_pressed"]
 [connection signal="mouse_entered" from="itemPreviewManager/burrito/info/buyburrito" to="itemPreviewManager/burrito/info/buyburrito" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="itemPreviewManager/burrito/info/buyburrito" to="itemPreviewManager/burrito/info/buyburrito" method="_on_mouse_exited"]
+[connection signal="pressed" from="itemPreviewManager/burrito/info/buyburrito" to="itemPreviewManager/burrito/info/buyburrito" method="_on_pressed"]

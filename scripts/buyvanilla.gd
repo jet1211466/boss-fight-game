@@ -1,4 +1,5 @@
 extends Button
+@onready var buySFX = $"../../../buysound"
 
 func _ready() -> void:
 	pivot_offset_ratio = Vector2(0.5, 0.5)

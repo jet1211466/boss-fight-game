@@ -12,7 +12,6 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
 [node name="goldStatusHUD" type="PanelContainer" unique_id=449922289]
-process_mode = 3
 offset_left = 8.0
 offset_top = 576.0
 offset_right = 168.0

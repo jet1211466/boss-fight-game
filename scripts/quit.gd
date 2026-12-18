@@ -1,5 +1,6 @@
 extends Button
 signal mainMenuPressed
+@onready var bossfight: Node2D = $"../../../.."
 
 func _on_pressed() -> void:
 	mainMenuPressed.emit()
@@ -7,4 +8,5 @@ func _on_pressed() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://scenes/mainmenu.tscn")
 
-	Gold.gold = Gold.goldOrigin
+	if bossfight.doneCollectingCoin == false:
+		Gold.gold += Gold.goldOrigin

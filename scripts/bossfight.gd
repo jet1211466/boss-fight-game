@@ -1,6 +1,7 @@
 extends Node2D
 @onready var boss1 = preload("res://scenes/bossGrumbleton.tscn")
 @onready var boss2 = preload("res://scenes/bossLemon.tscn")
+var doneCollectingCoin: bool
 
 func _ready() -> void:
 	if CurrentBoss.currentBoss == 1:
