@@ -169,8 +169,8 @@ func rest():
 
 
 func death():
-	bossfight.doneCollectingCoin = false
-	Gold.goldOrigin = 20
+	Gold.goldExpected = Gold.gold + 20
+	CurrentBoss.currentBoss = 2
 	if ScreenShakeToggle.toggle == 0:
 		camera.start_shake(6.0)
 	bossDeathSFX.play()
@@ -189,23 +189,20 @@ func death():
 		goldInstance.position = Vector2(randf_range(200.0, 800.0), position.y)
 		get_tree().current_scene.add_child(goldInstance)
 		print("gold ran")
-		await get_tree().create_timer(0.1).timeout
-	bossfight.doneCollectingCoin = true
+		await get_tree().create_timer(0.1, false).timeout
 	await get_tree().create_timer(0.5).timeout
 	tween = create_tween()
 	tween.tween_property(goldStatusHUD, "modulate:a", 0.0, 0.2)
-	tween.tween_callback(queue_free)
 
 	var lemon = LEMON.instantiate()
 	get_tree().current_scene.add_child(lemon)
 	lemon.global_position = Vector2(576.0, 184.0)
 
-	CurrentBoss.currentBoss = 2
-
 	await get_tree().create_timer(1.0).timeout
 	queue_free()
 
 func spawnAnimation():
-	var tween = create_tween()
-	tween.tween_property(self, "scale", Vector2(1.2, 1.2), 0.5)
-	tween.tween_property(self, "scale", Vector2(1, 1), 0.5)
+	if currentHealth != 0:
+		var tween = create_tween()
+		tween.tween_property(self, "scale", Vector2(1.2, 1.2), 0.5)
+		tween.tween_property(self, "scale", Vector2(1, 1), 0.5)
