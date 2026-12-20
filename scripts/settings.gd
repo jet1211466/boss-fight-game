@@ -8,4 +8,6 @@ func _on_pressed() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://scenes/settings.tscn")
 
-	Gold.gold = Gold.goldExpected
+	if Gold.goldExpected != 0:
+		Gold.gold = Gold.goldExpected
+		Gold.goldExpected = 0

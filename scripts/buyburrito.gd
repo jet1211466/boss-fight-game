@@ -19,3 +19,6 @@ func _on_pressed() -> void:
 		Gold.gold -= 10
 		Itemssetter.burritos += 1
 		buySFX.play()
+		var tween = create_tween()
+		tween.tween_property(self, "scale", Vector2(1.0, 1.0), 0.05)
+		tween.tween_property(self, "scale", Vector2(1.05, 1.05), 0.05)

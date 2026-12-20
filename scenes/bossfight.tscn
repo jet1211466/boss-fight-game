@@ -12,8 +12,12 @@
 [ext_resource type="PackedScene" uid="uid://b6wqxkcb0t5yp" path="res://scenes/pause_background.tscn" id="7_wbf06"]
 [ext_resource type="Script" uid="uid://dh6x5g15dn3tb" path="res://scripts/apple_amount.gd" id="8_eaivc"]
 [ext_resource type="PackedScene" uid="uid://bprhkgxx7t2yp" path="res://scenes/fadeout.tscn" id="8_wbf06"]
+[ext_resource type="AudioStream" uid="uid://b720bqhocxmb4" path="res://sounds/644306__reincarnatedechoes__heart-collecthealing-retro.wav" id="9_f1wtd"]
+[ext_resource type="Script" uid="uid://cme45g6lq7ay6" path="res://scripts/apple_heal_sfx.gd" id="9_opw2i"]
 [ext_resource type="Script" uid="uid://bbpi0nfl6fgij" path="res://scripts/burrito_amount.gd" id="10_l2mwo"]
 [ext_resource type="Script" uid="uid://dibbiiinvq4ec" path="res://scripts/items_input_manager.gd" id="12_fhro2"]
+[ext_resource type="AudioStream" uid="uid://c0jnlrtrp2kcd" path="res://sounds/875131__hotpin7__upgradepowerup-sound-effect.wav" id="13_3i5yn"]
+[ext_resource type="Script" uid="uid://cslruk4p6tc71" path="res://scripts/burrito_activate_sfx.gd" id="14_6y28m"]
 [ext_resource type="PackedScene" uid="uid://ei57d5nutlb1" path="res://scenes/gold_status_hud.tscn" id="15_fhro2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xcuk0"]
@@ -79,6 +83,10 @@ theme_override_font_sizes/font_size = 20
 text = "x0"
 script = ExtResource("8_eaivc")
 
+[node name="appleHealSFX" type="AudioStreamPlayer" parent="itemsManager/slot1" unique_id=198166438]
+stream = ExtResource("9_f1wtd")
+script = ExtResource("9_opw2i")
+
 [node name="slot2" type="Control" parent="itemsManager" unique_id=2092836506]
 anchors_preset = 0
 offset_left = 120.0
@@ -105,6 +113,10 @@ theme_override_fonts/font = ExtResource("7_eaivc")
 theme_override_font_sizes/font_size = 20
 text = "x0"
 script = ExtResource("10_l2mwo")
+
+[node name="burritoActivateSFX" type="AudioStreamPlayer" parent="itemsManager/slot2" unique_id=1605391697]
+stream = ExtResource("13_3i5yn")
+script = ExtResource("14_6y28m")
 
 [node name="itemsInputManager" type="Node" parent="." unique_id=1469624974]
 script = ExtResource("12_fhro2")
