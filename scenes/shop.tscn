@@ -247,7 +247,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_6pj40")
 theme_override_styles/hover = SubResource("StyleBoxFlat_xfvoa")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_gobkm")
 theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_7mqwv")
-text = "BOUGHT"
+text = "EQUIPPED"
 script = ExtResource("2_1l46r")
 
 [node name="strawberrycookie" type="Control" parent="itemPreviewManager" unique_id=1580908224]
@@ -308,7 +308,6 @@ theme_override_font_sizes/font_size = 45
 theme_override_styles/normal = SubResource("StyleBoxFlat_lx5au")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_6pj40")
 theme_override_styles/hover = SubResource("StyleBoxFlat_xfvoa")
-text = "BUY - 50g"
 script = ExtResource("6_ajxib")
 
 [node name="vanillacookie" type="Control" parent="itemPreviewManager" unique_id=870365904]
@@ -369,7 +368,6 @@ theme_override_font_sizes/font_size = 45
 theme_override_styles/normal = SubResource("StyleBoxFlat_lx5au")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_6pj40")
 theme_override_styles/hover = SubResource("StyleBoxFlat_xfvoa")
-text = "BUY - 100g"
 script = ExtResource("11_44xle")
 
 [node name="apple" type="Control" parent="itemPreviewManager" unique_id=945364530]
@@ -519,20 +517,24 @@ offset_right = 64.0
 offset_bottom = 50.0
 
 [node name="fadeout" parent="." unique_id=1746565657 instance=ExtResource("22_ru2r1")]
-visible = true
 
 [node name="fadein" parent="." unique_id=243522536 instance=ExtResource("26_5lclc")]
+visible = false
 
 [connection signal="pressed" from="itemSelecterManager/guns/chocoChipButton" to="itemSelecterManager/guns/chocoChipButton" method="_on_pressed"]
 [connection signal="pressed" from="itemSelecterManager/guns/strawberryButton" to="itemSelecterManager/guns/strawberryButton" method="_on_pressed"]
 [connection signal="pressed" from="itemSelecterManager/guns/vanillaButton" to="itemSelecterManager/guns/vanillaButton" method="_on_pressed"]
 [connection signal="pressed" from="itemSelecterManager/items/appleButton" to="itemSelecterManager/items/appleButton" method="_on_pressed"]
 [connection signal="pressed" from="itemSelecterManager/items/burritoButton" to="itemSelecterManager/items/burritoButton" method="_on_pressed"]
+[connection signal="mouse_entered" from="itemPreviewManager/chococookie/info/buychocolate" to="itemPreviewManager/chococookie/info/buychocolate" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="itemPreviewManager/chococookie/info/buychocolate" to="itemPreviewManager/chococookie/info/buychocolate" method="_on_mouse_exited"]
+[connection signal="pressed" from="itemPreviewManager/chococookie/info/buychocolate" to="itemPreviewManager/chococookie/info/buychocolate" method="_on_pressed"]
 [connection signal="mouse_entered" from="itemPreviewManager/strawberrycookie/info/buystrawberry" to="itemPreviewManager/strawberrycookie/info/buystrawberry" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="itemPreviewManager/strawberrycookie/info/buystrawberry" to="itemPreviewManager/strawberrycookie/info/buystrawberry" method="_on_mouse_exited"]
 [connection signal="pressed" from="itemPreviewManager/strawberrycookie/info/buystrawberry" to="itemPreviewManager/strawberrycookie/info/buystrawberry" method="_on_pressed"]
 [connection signal="mouse_entered" from="itemPreviewManager/vanillacookie/info/buyvanilla" to="itemPreviewManager/vanillacookie/info/buyvanilla" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="itemPreviewManager/vanillacookie/info/buyvanilla" to="itemPreviewManager/vanillacookie/info/buyvanilla" method="_on_mouse_exited"]
+[connection signal="pressed" from="itemPreviewManager/vanillacookie/info/buyvanilla" to="itemPreviewManager/vanillacookie/info/buyvanilla" method="_on_pressed"]
 [connection signal="mouse_entered" from="itemPreviewManager/apple/info/buyapple" to="itemPreviewManager/apple/info/buyapple" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="itemPreviewManager/apple/info/buyapple" to="itemPreviewManager/apple/info/buyapple" method="_on_mouse_exited"]
 [connection signal="pressed" from="itemPreviewManager/apple/info/buyapple" to="itemPreviewManager/apple/info/buyapple" method="_on_pressed"]

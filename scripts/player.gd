@@ -7,6 +7,7 @@ const SPEED = 300.0
 @onready var hurtSFX = $hurtSFX
 @onready var gunCooldown1 = $gunCooldown
 @onready var gunCooldown2 = $gunCooldown2
+@onready var gunCooldown3 = $gunCooldown3
 @onready var camera = $"../camShake"
 @onready var shield = $shield
 var bullet = preload("res://scenes/bullet.tscn")
@@ -28,6 +29,10 @@ func _physics_process(_delta: float) -> void:
 			if gunCooldown2.is_stopped():
 				shootBullet2()
 				gunCooldown2.start()
+		elif CurrentGameStatus.currentGun == 3:
+			if gunCooldown3.is_stopped():
+				shootBullet3()
+				gunCooldown3.start()
 
 
 func processMovement() -> void:
@@ -65,6 +70,16 @@ func shootBullet2():
 				newBullet.global_position = global_position
 				newBullet.direction = global_position.direction_to(currentBoss.global_position).rotated(0.25)
 				get_tree().current_scene.add_child(newBullet)
+
+
+func shootBullet3():
+	var currentBoss = get_tree().get_first_node_in_group("boss")
+	floppaSound.play()
+	if currentBoss:
+		var newBullet = bullet.instantiate()
+		newBullet.global_position = global_position
+		newBullet.direction = global_position.direction_to(currentBoss.global_position)
+		get_tree().current_scene.add_child(newBullet)
 
 
 func hurt():
