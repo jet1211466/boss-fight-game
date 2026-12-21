@@ -8,8 +8,11 @@ const BIGBEAM = preload("res://scenes/big_beam.tscn")
 const maxHealth = 1000
 @onready var hurtSquare = $hurtSquare
 @onready var bossDeathSFX = $bossDeathSFX
+@onready var bossHurtSFX = $bossHurtSFX
+@onready var camera = $"../camShake"
 var healthBar = preload("res://scenes/boss_health_bar.tscn").instantiate()
-var currentHealth = 1000
+var gold = preload("res://scenes/gold_anim.tscn")
+var currentHealth = CurrentGameStatus.bossLemonHP
 var isDead: bool = false
 
 func _ready() -> void:
@@ -27,6 +30,8 @@ func hurt():
 	if currentHealth >= 0:
 		healthChanged.emit()
 		hurtSquare.flash()
+		bossHurtSFX.play()
+		CurrentGameStatus.bossLemonHP = currentHealth
 
 func onTimerTimeout() -> void:
 	if not isDead:
@@ -93,15 +98,41 @@ func giantLemon():
 		lemon.scale = Vector2(15.0, 15.0)
 
 func death():
+	Gold.goldExpected = Gold.gold + 20
+	CurrentGameStatus.currentBoss = 3
+	if ScreenShakeToggle.toggle == 0:
+		camera.start_shake(6.0)
 	bossDeathSFX.play()
 	var tween = create_tween()
 	tween.tween_property(self, "scale", Vector2(1.2, 1.2), 0.2)
 	tween.tween_property(self, "scale", Vector2(0, 0), 0.5)
 	await bossDeathSFX.finished
-	tween.tween_callback(queue_free)
+	visible = false
+
+	var goldStatusHUD = $"../goldStatusHUD"
+	goldStatusHUD.visible = true
+	tween = create_tween()
+	tween.tween_property(goldStatusHUD, "modulate:a", 1.0, 0.2)
+	for i in range(20):
+		var goldInstance = gold.instantiate()
+		goldInstance.position = Vector2(randf_range(200.0, 800.0), position.y)
+		get_tree().current_scene.add_child(goldInstance)
+		print("gold ran")
+		await get_tree().create_timer(0.1, false).timeout
+	await get_tree().create_timer(0.5).timeout
+	tween = create_tween()
+	tween.tween_property(goldStatusHUD, "modulate:a", 0.0, 0.2)
+
+	var lemon = LEMON.instantiate()
+	get_tree().current_scene.add_child(lemon)
+	lemon.global_position = Vector2(576.0, 184.0)
+
+	await get_tree().create_timer(1.0).timeout
+	queue_free()
 
 
 func spawnAnimation():
-	var tween = create_tween()
-	tween.tween_property(self, "scale", Vector2(1.2, 1.2), 0.5)
-	tween.tween_property(self, "scale", Vector2(1, 1), 0.5)
+	if currentHealth != 0:
+		var tween = create_tween()
+		tween.tween_property(self, "scale", Vector2(1.2, 1.2), 0.5)
+		tween.tween_property(self, "scale", Vector2(1, 1), 0.5)

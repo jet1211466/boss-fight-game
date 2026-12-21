@@ -6,19 +6,19 @@ extends ProgressBar
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	max_value = player.currentHealth
+	max_value = player.maxHealth
 	value = player.currentHealth
-	animationBar.max_value = player.currentHealth
+	animationBar.max_value = player.maxHealth
 	animationBar.value = player.currentHealth
-	animationBar2.max_value = player.currentHealth
+	animationBar2.max_value = player.maxHealth
 	animationBar2.value = player.currentHealth
 
 
-	label.text = str(player.currentHealth) + " / 100"
+	label.text = str(player.currentHealth) + " / " + str(player.maxHealth)
 
 
 func _on_player_health_changed(changedType):
-	label.text = str(player.currentHealth) + " / 100"
+	label.text = str(player.currentHealth) + " / " + str(player.maxHealth)
 
 	if changedType == "Hurt":
 		var tween = create_tween()

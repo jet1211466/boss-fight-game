@@ -4,8 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://clwhegjcl1pji" path="res://sprites/lemon.png" id="2_ijb03"]
 [ext_resource type="Texture2D" uid="uid://2vkuxfc6fxuy" path="res://sprites/lemonhurt.png" id="5_ijb03"]
 [ext_resource type="Script" uid="uid://lvebvtrgguvy" path="res://scripts/hurt_square.gd" id="6_rwmep"]
+[ext_resource type="AudioStream" uid="uid://bv61cel4pjw7" path="res://sounds/sfx_hurt.wav" id="7_ijb03"]
 [ext_resource type="AudioStream" uid="uid://ckmp0flhffj4l" path="res://music/bossmeowSFX.wav" id="7_y6nvg"]
 [ext_resource type="Script" uid="uid://jrf47eytpet" path="res://scripts/boss_death_sfx.gd" id="8_6cjlu"]
+[ext_resource type="Script" uid="uid://bwfqloed33occ" path="res://scripts/boss_hurt_sfx.gd" id="8_ttt16"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kfxs2"]
 size = Vector2(112, 112)
@@ -73,3 +75,7 @@ one_shot = true
 stream = ExtResource("7_y6nvg")
 volume_db = -5.506
 script = ExtResource("8_6cjlu")
+
+[node name="bossHurtSFX" type="AudioStreamPlayer" parent="." unique_id=777059993]
+stream = ExtResource("7_ijb03")
+script = ExtResource("8_ttt16")

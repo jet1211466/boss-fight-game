@@ -43,6 +43,10 @@ script = ExtResource("6_smehm")
 wait_time = 0.5
 one_shot = true
 
+[node name="gunCooldown2" type="Timer" parent="." unique_id=1851720043]
+wait_time = 0.7
+one_shot = true
+
 [node name="shield" type="Area2D" parent="." unique_id=214836653]
 visible = false
 script = ExtResource("5_tuyoq")

@@ -12,7 +12,7 @@ var gold = preload("res://scenes/gold_anim.tscn")
 @onready var bossHurtSFX = $bossHurtSFX
 @onready var camera = $"../camShake"
 @onready var bossfight: Node2D = get_parent()
-var currentHealth = CurrentBoss.bossGrumbletonHP
+var currentHealth = CurrentGameStatus.bossGrumbletonHP
 var isDead: bool = false
 
 func _ready() -> void:
@@ -23,7 +23,7 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	move_and_slide()
-	if currentHealth == 0 and not isDead:
+	if currentHealth <= 0 and not isDead:
 		isDead = true
 		death()
 
@@ -32,7 +32,7 @@ func hurt():
 		healthChanged.emit()
 		hurtSquare.flash()
 		bossHurtSFX.play()
-		CurrentBoss.bossGrumbletonHP = currentHealth
+		CurrentGameStatus.bossGrumbletonHP = currentHealth
 
 func onTimerTimeout() -> void:
 	if not isDead:
@@ -170,7 +170,7 @@ func rest():
 
 func death():
 	Gold.goldExpected = Gold.gold + 20
-	CurrentBoss.currentBoss = 2
+	CurrentGameStatus.currentBoss = 2
 	if ScreenShakeToggle.toggle == 0:
 		camera.start_shake(6.0)
 	bossDeathSFX.play()
@@ -202,7 +202,7 @@ func death():
 	queue_free()
 
 func spawnAnimation():
-	if currentHealth != 0:
+	if currentHealth >= 0:
 		var tween = create_tween()
 		tween.tween_property(self, "scale", Vector2(1.2, 1.2), 0.5)
 		tween.tween_property(self, "scale", Vector2(1, 1), 0.5)
