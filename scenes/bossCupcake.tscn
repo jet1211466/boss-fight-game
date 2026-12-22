@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://cx27x4wspvxlf"]
+
+[ext_resource type="Script" uid="uid://bkj1w8v652c0c" path="res://scripts/boss_cupcake.gd" id="1_g5fg0"]
+[ext_resource type="Texture2D" uid="uid://b7ukehgcquckw" path="res://sprites/lordgrumbleton.png" id="2_lj471"]
+[ext_resource type="Texture2D" uid="uid://bxj5fjy2r6tx" path="res://sprites/warningbeam.png" id="3_fblgx"]
+[ext_resource type="Script" uid="uid://u6un387krrdu" path="res://scripts/warning_beam.gd" id="4_7f2iw"]
+[ext_resource type="Texture2D" uid="uid://b0754ejxar4ow" path="res://sprites/hurtsquare.png" id="5_o48ib"]
+[ext_resource type="Script" uid="uid://lvebvtrgguvy" path="res://scripts/hurt_square.gd" id="6_blt45"]
+[ext_resource type="AudioStream" uid="uid://ckmp0flhffj4l" path="res://music/bossmeowSFX.wav" id="7_w03xh"]
+[ext_resource type="Script" uid="uid://jrf47eytpet" path="res://scripts/boss_death_sfx.gd" id="8_7kxd3"]
+[ext_resource type="AudioStream" uid="uid://bv61cel4pjw7" path="res://sounds/sfx_hurt.wav" id="9_gvctd"]
+[ext_resource type="Script" uid="uid://bwfqloed33occ" path="res://scripts/boss_hurt_sfx.gd" id="10_5b2tf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kfxs2"]
+size = Vector2(112, 112)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xcuk0"]
+bg_color = Color(0.6, 0.6, 0.6, 0.42352942)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="bossCupcake" type="CharacterBody2D" unique_id=12582126 groups=["boss"]]
+scale = Vector2(1e-05, 1e-05)
+script = ExtResource("1_g5fg0")
+
+[node name="bossSprite" type="Sprite2D" parent="." unique_id=718893992]
+texture_filter = 1
+position = Vector2(0, 5.8181815)
+scale = Vector2(2.7272725, 2.7272725)
+texture = ExtResource("2_lj471")
+
+[node name="bossCollision" type="CollisionShape2D" parent="." unique_id=1864400062]
+position = Vector2(0, 5.8181815)
+scale = Vector2(1.5, 1.5)
+shape = SubResource("RectangleShape2D_kfxs2")
+
+[node name="Panel" type="Panel" parent="." unique_id=296835573]
+offset_left = -78.545456
+offset_top = -110.545456
+offset_right = 75.63635
+offset_bottom = -90.181816
+theme_override_styles/panel = SubResource("StyleBoxFlat_xcuk0")
+
+[node name="Label" type="Label" parent="." unique_id=1573836373]
+offset_left = -66.90909
+offset_top = -110.545456
+offset_right = 67.09091
+offset_bottom = -87.545456
+text = "Lord Grumbleton"
+
+[node name="warningBeam" type="Sprite2D" parent="." unique_id=652178320]
+modulate = Color(1, 1, 1, 0.6117647)
+scale = Vector2(6, 6)
+texture = ExtResource("3_fblgx")
+script = ExtResource("4_7f2iw")
+
+[node name="hurtSquare" type="Sprite2D" parent="." unique_id=1358170261]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(6.7762636e-21, 5.8181815)
+scale = Vector2(2.75, 2.75)
+texture = ExtResource("5_o48ib")
+script = ExtResource("6_blt45")
+
+[node name="bossAttackTimer" type="Timer" parent="." unique_id=1289170562]
+wait_time = 4.0
+autostart = true
+
+[node name="bossMovementTimer" type="Timer" parent="." unique_id=1823280866]
+wait_time = 2.0
+one_shot = true
+
+[node name="bladeRainTimer" type="Timer" parent="." unique_id=1884061753]
+one_shot = true
+
+[node name="bossDeathSFX" type="AudioStreamPlayer" parent="." unique_id=1443954111]
+stream = ExtResource("7_w03xh")
+volume_db = -5.506
+script = ExtResource("8_7kxd3")
+
+[node name="bossHurtSFX" type="AudioStreamPlayer" parent="." unique_id=511112961]
+stream = ExtResource("9_gvctd")
+script = ExtResource("10_5b2tf")

@@ -19,7 +19,7 @@ func _on_pressed() -> void:
 		Gold.gold -= 50
 		buySFX.play()
 		CurrentGameStatus.strawberryGunBought = true
-	if CurrentGameStatus.currentGun != 2:
+	if CurrentGameStatus.strawberryGunBought and CurrentGameStatus.currentGun != 2:
 		CurrentGameStatus.currentGun = 2
 		var tween = create_tween()
 		tween.tween_property(self, "scale", Vector2(1.0, 1.0), 0.05)

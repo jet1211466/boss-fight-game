@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bwblsqn64lwty"]
+
+[ext_resource type="Texture2D" uid="uid://dtef7yc0lysag" path="res://sprites/fist.png" id="1_4sgr7"]
+[ext_resource type="Script" uid="uid://dpi533pb6b2tp" path="res://scripts/fist.gd" id="1_blqjd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_blqjd"]
+size = Vector2(48, 48)
+
+[node name="fist" type="Area2D" unique_id=1633173602]
+modulate = Color(1, 1, 1, 0)
+scale = Vector2(4, 4)
+script = ExtResource("1_blqjd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=394287694]
+texture = ExtResource("1_4sgr7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=968061650]
+shape = SubResource("RectangleShape2D_blqjd")
