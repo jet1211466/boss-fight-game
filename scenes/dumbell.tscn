@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dlj1qg5yiu34"]
+
+[ext_resource type="Texture2D" uid="uid://b1jpr6675d8i4" path="res://sprites/dumbell.png" id="1_pua2i"]
+[ext_resource type="Script" uid="uid://mws34bmgm47q" path="res://scripts/dumbell.gd" id="1_x8t64"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x8t64"]
+size = Vector2(107.2, 46.4)
+
+[node name="dumbell" type="Area2D" unique_id=1957465633]
+position = Vector2(743.99994, 151.99998)
+scale = Vector2(5, 5)
+script = ExtResource("1_x8t64")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=316532799]
+texture = ExtResource("1_pua2i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1094222128]
+position = Vector2(0.800006, 0.80000216)
+scale = Vector2(0.9999998, 0.9999998)
+shape = SubResource("RectangleShape2D_x8t64")
+
+[node name="Timer" type="Timer" parent="." unique_id=1039385986]
+one_shot = true
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

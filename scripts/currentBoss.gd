@@ -1,6 +1,6 @@
 extends Node
 # game
-var currentBoss: int = 1
+var currentBoss: int = 3
 var bossGrumbletonHP: int = 50
 var bossLemonHP: int = 1000
 var bossCupcakeHP: int = 2000

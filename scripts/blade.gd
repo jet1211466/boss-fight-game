@@ -10,11 +10,11 @@ func onTimerTimeout() -> void:
 
 func goDown():
 	tween = create_tween()
-	tween.tween_property(self, "position:y", 800, 0.9)
+	tween.tween_property(self, "position:y", 1100, 0.9)
 
 func _process(delta: float) -> void:
 	rotate(delta * 10.0)
-	if position.y > 700:
+	if position.y > 1000:
 		queue_free()
 
 
