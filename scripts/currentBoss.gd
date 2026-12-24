@@ -7,6 +7,6 @@ var bossCupcakeHP: int = 2000
 var playerHP: int = 100
 
 # shop
-var currentGun: int = 1
+var currentGun: int = 3
 var strawberryGunBought: bool
 var vanillaGunBought: bool

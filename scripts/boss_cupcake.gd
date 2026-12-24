@@ -37,7 +37,7 @@ func hurt():
 func onTimerTimeout() -> void:
 	if not isDead:
 		print("timer fired")
-		var choice = randi_range(0, 3)
+		var choice = randi_range(0, 5)
 		
 		if choice == 0:
 			dumbellDrop1()
@@ -47,6 +47,10 @@ func onTimerTimeout() -> void:
 			rush()
 		elif choice == 3:
 			fistLeft()
+		elif choice == 4:
+			fistRight()
+		elif choice == 5:
+			fistMiddle()
 
 func dumbellDrop1():
 	var tween = create_tween()
@@ -118,16 +122,35 @@ func rush():
 func fistLeft():
 	var tween = create_tween()
 	var fist = FIST.instantiate()
-	var fistSpawnPos = Vector2(position.x, position.y + 50.0)
 
-	tween.tween_property(self, "position:x", position.x - 100, 0.4)
+	tween.tween_property(self, "position:x", position.x - 250, 0.4)
 	await get_tree().create_timer(0.5).timeout
-	fist.global_position = fistSpawnPos
+	fist.global_position = Vector2(position.x, position.y + 50.0)
 	get_tree().current_scene.add_child(fist)
 
 	await get_tree().create_timer(1.0).timeout
 	tween = create_tween()
-	tween.tween_property(self, "positon:x", position.x + 100, 0.4)
+	tween.tween_property(self, "position:x", position.x + 250, 0.4)
+
+func fistRight():
+	var tween = create_tween()
+	var fist = FIST.instantiate()
+
+	tween.tween_property(self, "position:x", position.x + 250, 0.4)
+	await get_tree().create_timer(0.5).timeout
+	fist.global_position = Vector2(position.x, position.y + 50.0)
+	get_tree().current_scene.add_child(fist)
+
+	await get_tree().create_timer(1.0).timeout
+	tween = create_tween()
+	tween.tween_property(self, "position:x", position.x - 250, 0.4)
+
+func fistMiddle():
+	var fist = FIST.instantiate()
+
+	await get_tree().create_timer(0.5).timeout
+	fist.global_position = Vector2(position.x, position.y + 50.0)
+	get_tree().current_scene.add_child(fist)
 
 func spawnAnimation():
 	if currentHealth != 0:

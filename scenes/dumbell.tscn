@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x8t64"]
 size = Vector2(107.2, 46.4)
 
-[node name="dumbell" type="Area2D" unique_id=1957465633]
+[node name="dumbell" type="Area2D" unique_id=1957465633 groups=["movingObjects"]]
 position = Vector2(743.99994, 151.99998)
 scale = Vector2(5, 5)
 script = ExtResource("1_x8t64")

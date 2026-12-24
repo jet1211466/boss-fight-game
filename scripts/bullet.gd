@@ -1,6 +1,6 @@
 extends Area2D
 const SPEED = 900.0
-var bosses = [bossGrumbleton, bossLemon]
+var bosses = [bossGrumbleton, bossLemon, bossCupcake]
 var direction = Vector2.ZERO
 
 func _ready() -> void:
@@ -22,9 +22,9 @@ func _process(delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	for boss in bosses:
 		if is_instance_of(body, boss):
-			if CurrentGameStatus.currentGun != 3:
+			if CurrentGameStatus.currentGun != 4:
 				body.currentHealth -= 5
 			else:
-				body.currentHealth -= 2
+				body.currentHealth -= randi_range(50, 55)
 			body.hurt()
 			queue_free()

@@ -1,5 +1,4 @@
 extends Area2D
-class_name Blade
 var tween: Tween
 
 func _ready() -> void:
