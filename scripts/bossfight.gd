@@ -17,3 +17,8 @@ func _ready() -> void:
 		var boss3_instance = boss3.instantiate()
 		boss3_instance.global_position = Vector2(576.0, 184.0)
 		add_child(boss3_instance)
+	elif CurrentGameStatus.currentBoss > 3:
+		var endingText = $"Panel"
+		var tween = create_tween()
+		endingText.modulate.a = 0.0
+		tween.tween_property(endingText, "modulate:a", 1.0, 0.4)

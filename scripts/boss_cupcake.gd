@@ -25,7 +25,7 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	if currentHealth == 0 and not isDead:
 		isDead = true
-		# death()
+		death()
 
 func hurt():
 	if currentHealth >= 0:
@@ -151,6 +151,40 @@ func fistMiddle():
 	await get_tree().create_timer(0.5).timeout
 	fist.global_position = Vector2(position.x, position.y + 50.0)
 	get_tree().current_scene.add_child(fist)
+
+func death():
+	Gold.goldExpected = Gold.gold + 20
+	CurrentGameStatus.currentBoss = 4
+	if ScreenShakeToggle.toggle == 0:
+		camera.start_shake(6.0)
+	bossDeathSFX.play()
+	var tween = create_tween()
+	tween.tween_property(self, "scale", Vector2(1.2, 1.2), 0.2)
+	tween.tween_property(self, "scale", Vector2(0, 0), 0.5)
+	await bossDeathSFX.finished
+	visible = false
+
+	var goldStatusHUD = $"../goldStatusHUD"
+	goldStatusHUD.visible = true
+	tween = create_tween()
+	tween.tween_property(goldStatusHUD, "modulate:a", 1.0, 0.2)
+	for i in range(20):
+		var goldInstance = gold.instantiate()
+		goldInstance.position = Vector2(randf_range(200.0, 800.0), position.y)
+		get_tree().current_scene.add_child(goldInstance)
+		print("gold ran")
+		await get_tree().create_timer(0.1, false).timeout
+	await get_tree().create_timer(0.5).timeout
+	tween = create_tween()
+	tween.tween_property(goldStatusHUD, "modulate:a", 0.0, 0.2)
+
+	await get_tree().create_timer(1.0).timeout
+	var endingText = $"../Panel"
+	endingText.modulate.a = 0.0
+	tween = create_tween()
+	tween.tween_property(endingText, "modulate:a", 1.0, 0.4)
+	await get_tree().create_timer(0.4).timeout
+	queue_free()
 
 func spawnAnimation():
 	if currentHealth != 0:

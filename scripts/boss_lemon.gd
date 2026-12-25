@@ -3,6 +3,7 @@ class_name bossLemon
 signal healthChanged
 
 const LEMON = preload("res://scenes/lemon.tscn")
+const CUPCAKE = preload("res://scenes/bossCupcake.tscn")
 const SMALLBEAM = preload("res://scenes/small_beam.tscn")
 const BIGBEAM = preload("res://scenes/big_beam.tscn")
 const maxHealth = 1000
@@ -126,6 +127,11 @@ func death():
 	var lemon = LEMON.instantiate()
 	get_tree().current_scene.add_child(lemon)
 	lemon.global_position = Vector2(576.0, 184.0)
+	await get_tree().create_timer(1.0).timeout
+
+	var cupcake = CUPCAKE.instantiate()
+	get_tree().current_scene.add_child(cupcake)
+	cupcake.global_position = Vector2(576.0, 184.0)
 
 	await get_tree().create_timer(1.0).timeout
 	queue_free()

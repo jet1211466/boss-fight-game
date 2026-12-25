@@ -14,6 +14,10 @@
 [ext_resource type="PackedScene" uid="uid://ei57d5nutlb1" path="res://scenes/gold_status_hud.tscn" id="10_4hago"]
 [ext_resource type="PackedScene" uid="uid://bprhkgxx7t2yp" path="res://scenes/fadeout.tscn" id="10_h73c4"]
 [ext_resource type="PackedScene" uid="uid://s4oqm4sann2f" path="res://scenes/fadein.tscn" id="10_uui5l"]
+[ext_resource type="Script" uid="uid://cwga6cvoqfpsk" path="res://scripts/link_button.gd" id="13_6pj40"]
+[ext_resource type="Texture2D" uid="uid://cd80vjyr4xyhd" path="res://sprites/github.png" id="16_nkpmc"]
+[ext_resource type="Script" uid="uid://c4mgky5x1wtgu" path="res://scripts/link_button_2.gd" id="16_prb5i"]
+[ext_resource type="Script" uid="uid://bddj1vojube18" path="res://scripts/github.gd" id="17_fsdjo"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7yvfd"]
 bg_color = Color(0.4392157, 0.63529414, 0.69803923, 0.63529414)
@@ -51,42 +55,44 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_7yvfd")
 
 [node name="gamtitle" type="RichTextLabel" parent="." unique_id=1790036161]
 layout_mode = 0
-offset_left = 72.0
+offset_left = 40.0
 offset_top = 112.0
-offset_right = 1176.0
+offset_right = 1144.0
 offset_bottom = 304.0
 theme_override_fonts/normal_font = ExtResource("2_s5g8n")
-theme_override_font_sizes/normal_font_size = 100
+theme_override_font_sizes/normal_font_size = 88
 bbcode_enabled = true
-text = "[shake rate=20.0 level=5 connected=1]cat boss fight game![/shake]"
+text = "[shake rate=20.0 level=5 connected=1]THE CATS R BOSS[/shake]"
+horizontal_alignment = 1
+
+[node name="gamtitle2" type="RichTextLabel" parent="." unique_id=1997911076]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 208.0
+offset_right = 1120.0
+offset_bottom = 400.0
+theme_override_fonts/normal_font = ExtResource("2_s5g8n")
+theme_override_font_sizes/normal_font_size = 25
+bbcode_enabled = true
+text = "- the game -"
+horizontal_alignment = 1
 
 [node name="catseat" type="TextureRect" parent="." unique_id=706931930]
 texture_filter = 1
 layout_mode = 0
 offset_left = 896.0
-offset_top = 424.0
+offset_top = 400.0
 offset_right = 1112.0
-offset_bottom = 632.0
+offset_bottom = 608.0
 texture = ExtResource("2_r3g3c")
-
-[node name="discord" type="TextureRect" parent="." unique_id=760192004]
-top_level = true
-texture_filter = 1
-layout_mode = 0
-offset_left = 1104.0
-offset_top = 600.0
-offset_right = 1144.0
-offset_bottom = 640.0
-texture = ExtResource("6_gjjcl")
-script = ExtResource("5_kait0")
 
 [node name="jax" type="TextureButton" parent="." unique_id=1285266557]
 texture_filter = 1
 layout_mode = 0
 offset_left = 936.0
-offset_top = 488.0
+offset_top = 464.0
 offset_right = 1080.0
-offset_bottom = 600.0
+offset_bottom = 576.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture_normal = ExtResource("2_natt5")
 stretch_mode = 0
@@ -152,8 +158,49 @@ offset_bottom = 632.0
 [node name="fadeout" parent="." unique_id=1746565657 instance=ExtResource("10_h73c4")]
 visible = true
 
-[connection signal="mouse_entered" from="discord" to="discord" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="discord" to="discord" method="_on_mouse_exited"]
+[node name="LinkButton" type="LinkButton" parent="." unique_id=631805074]
+layout_mode = 0
+offset_left = 1104.0
+offset_top = 600.0
+offset_right = 1144.0
+offset_bottom = 640.0
+uri = "https://discord.gg/YNvMp5bsY"
+script = ExtResource("13_6pj40")
+
+[node name="discord" type="TextureRect" parent="LinkButton" unique_id=760192004]
+top_level = true
+texture_filter = 1
+layout_mode = 0
+offset_left = 1104.0
+offset_top = 600.0
+offset_right = 1144.0
+offset_bottom = 640.0
+mouse_filter = 2
+texture = ExtResource("6_gjjcl")
+script = ExtResource("5_kait0")
+
+[node name="LinkButton2" type="LinkButton" parent="." unique_id=757126973]
+layout_mode = 0
+offset_left = 1048.0
+offset_top = 600.0
+offset_right = 1088.0
+offset_bottom = 640.0
+uri = "https://github.com/jet1211466/THE-CATS-R-BOSS"
+script = ExtResource("16_prb5i")
+
+[node name="github" type="TextureRect" parent="LinkButton2" unique_id=211638727]
+top_level = true
+texture_filter = 1
+layout_mode = 0
+offset_left = 1037.0
+offset_top = 589.0
+offset_right = 1101.0
+offset_bottom = 653.0
+scale = Vector2(0.62, 0.62)
+mouse_filter = 2
+texture = ExtResource("16_nkpmc")
+script = ExtResource("17_fsdjo")
+
 [connection signal="mouse_entered" from="jax" to="jax" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="jax" to="jax" method="_on_mouse_exited"]
 [connection signal="pressed" from="jax" to="jax" method="_on_pressed"]
@@ -170,3 +217,7 @@ visible = true
 [connection signal="mouse_entered" from="buttons/quitbutton" to="buttons/quitbutton" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="buttons/quitbutton" to="buttons/quitbutton" method="_on_mouse_exited"]
 [connection signal="pressed" from="buttons/quitbutton" to="buttons/quitbutton" method="_on_pressed"]
+[connection signal="mouse_entered" from="LinkButton" to="LinkButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="LinkButton" to="LinkButton" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="LinkButton2" to="LinkButton2" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="LinkButton2" to="LinkButton2" method="_on_mouse_exited"]

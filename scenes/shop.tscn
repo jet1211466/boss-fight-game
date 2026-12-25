@@ -517,9 +517,9 @@ offset_right = 64.0
 offset_bottom = 50.0
 
 [node name="fadeout" parent="." unique_id=1746565657 instance=ExtResource("22_ru2r1")]
+visible = true
 
 [node name="fadein" parent="." unique_id=243522536 instance=ExtResource("26_5lclc")]
-visible = false
 
 [connection signal="pressed" from="itemSelecterManager/guns/chocoChipButton" to="itemSelecterManager/guns/chocoChipButton" method="_on_pressed"]
 [connection signal="pressed" from="itemSelecterManager/guns/strawberryButton" to="itemSelecterManager/guns/strawberryButton" method="_on_pressed"]
